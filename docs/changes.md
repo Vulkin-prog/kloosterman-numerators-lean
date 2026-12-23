@@ -151,8 +151,26 @@ The [summation](../FreeNumerator/Cumulative.lean) treats $q=1$ separately and us
 * The [quantitative version](../FreeNumerator/Primes.lean) allows every positive $\delta$ below
 
 $$
-\max\left(\alpha-\theta,\
+\max\left(\alpha-\theta,
 \min\left(\frac{16+38\alpha-69\theta}{94},\ \frac{40(76\alpha-37)}{47\cdot78},\ \frac{16-31\theta}{110},\ \frac{20(1-\theta)}{819}\right)\right).
 $$
 
   The proof switches at $\mu=\theta+\gamma$, with $\gamma$ just above the desired saving. For longer factors, direct counting suffices. For shorter ones, substitute this upper bound for $\mu$ in the second and fourth terms of the moving-boundary estimate, and the lower bound $\alpha$ in the other two. The strict slack absorbs the dyadic scale changes and elementary losses. In particular for $16/31<\alpha\le1$ one may go up to every $\theta<\alpha$, by the elementary argument alone. This is a result on selected terms, with no assertion about the remaining boxes or the distribution of primes as a whole.
+
+## A lossless lower bound after Theorem 2.1
+
+The [lower bound](../FreeNumerator/DenominatorSharp.lean) works for every $2\le D_0\le Q$, with $N=Q$. One common sequence satisfies $|\beta_n|\le1$, $\|\beta\|_2\le\sqrt Q$, and
+
+$$
+\left(\sum_{q\sim Q}\max_{b,I:\ d_q(b)\ge D_0}|K_q(b;I)|^2\right)^{1/2}
+\ge \frac Q{256}\sqrt{Q/D_0}.
+$$
+
+Take the least power of two $d$ strictly above $D_0$. Thus $4\le d\le2D_0$. On odd integers take $\beta_n=e_d(-1/n)$ and on even integers take zero. For $q=kd$ and $b=k$ all phases cancel. The coprimality condition has period $2k\le Q$. Taking full periods gives a lower bound $Q\varphi(k)/(4k)$. Put $R=Q/d\ge1/2$. By the totient divisor identity and supermultiplicativity,
+
+$$
+\sum_{k\le 2R}\frac{k}{\varphi(k)}
+\le 2R\sum_{a\le 2R}\frac{\tau(a)}{a^2}\le 8R.
+$$
+
+Two applications of Cauchy's inequality give the displayed result. It removes the subpower loss in the lower bound. On $2\le D_0\le Q^{1/40}$ it gives the stated sharpness up to the loss in the upper bound. Outside this last range another term in the upper bound may dominate.
