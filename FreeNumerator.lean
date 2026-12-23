@@ -18,5 +18,6 @@ public import FreeNumerator.PrimeBoxes
 public import FreeNumerator.BoxPrice
 public import FreeNumerator.Primes
 public import FreeNumerator.DenominatorSharp
+public import FreeNumerator.ModThree
 public import PaperP1.Arithmetic.DivisorSubpolynomial
 public import rml.weil

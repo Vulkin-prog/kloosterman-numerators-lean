@@ -174,3 +174,7 @@ $$
 $$
 
 Two applications of Cauchy's inequality give the displayed result. It removes the subpower loss in the lower bound. On $2\le D_0\le Q^{1/40}$ it gives the stated sharpness up to the loss in the upper bound. Outside this last range another term in the upper bound may dominate.
+
+## The example at modulus three
+
+For arbitrary nonnegative real scales, the [opening example](../FreeNumerator/ModThree.lean) differs from $i\sqrt{3}MN/18$ by at most $12M+2N$. Summation by complete periods controls both endpoint errors, including dyads containing fewer than three integers.
