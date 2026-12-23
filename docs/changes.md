@@ -117,3 +117,8 @@ In the [cumulative range](../FreeNumerator/Margin.lean), each term defining $\om
 In [Theorem 1.1](../FreeNumerator/Balanced.lean) put $e=\min(\varepsilon,1/138)$. At $\mu_0=1/2$ and $\theta=35/69-e$ the minimum in (10.1) is $69e/80$. After the boundary loss any $0<\delta<69e/94$ works for both maxima. Larger $\varepsilon$ require only a subset of the moduli at $e=1/138$. These explicit values follow from the powers already in the paper.
 
 The [summation](../FreeNumerator/Cumulative.lean) treats $q=1$ separately and uses real dyadic scales including both endpoints of the allowed range. The complex coefficients require only the stated quadratic norm bound.
+
+### Section 11, induced characters
+
+* The logarithmic estimate for q/φ(q) is proved here from supermultiplicativity of φ and the elementary weighted divisor sum. The square of a harmonic sum suffices for the unspecified log power in the statement.
+* The weighted multiplicative large sieve retains the exact factor f/φ(f), including conductor one. We apply the binary interval decomposition after adding the conductor bands. This bounds a full conductor window in one application and keeps the cost logarithmic. The argument allows the partition to depend on q.

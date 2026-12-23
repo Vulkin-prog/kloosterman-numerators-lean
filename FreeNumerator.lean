@@ -7,5 +7,6 @@ public import FreeNumerator.Parseval
 public import FreeNumerator.Blocks
 public import FreeNumerator.Free
 public import FreeNumerator.Balanced
+public import FreeNumerator.IntervalsLift
 public import PaperP1.Arithmetic.DivisorSubpolynomial
 public import rml.weil

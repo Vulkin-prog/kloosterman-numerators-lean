@@ -11,7 +11,7 @@
 | 5.1 | Removing rational roots | [Proved](../FreeNumerator/RootRemoval.lean) · `lemma_5_1` |
 | 5.2 | Lists at a selected root | [Proved](../FreeNumerator/Coincidences.lean) · `List4.lemma_5_2` |
 | 6.1 | Completed fourth moment | [Proved](../FreeNumerator/Parseval.lean) · `lemma_6_1_integral` |
-| 11.1 | Comparing additive and conductor cutoffs | Open |
+| 11.1 | Comparing additive and conductor cutoffs | [Induced sieve proved](../FreeNumerator/IntervalsLift.lean) · projections pending |
 | 12.1 | Fourier weights and Siegel–Walfisz estimates | Open |
 | 12.2 | Converse for pure phases | Open |
 | 13.1 | Long free factors in the Heath-Brown identity | Open |
