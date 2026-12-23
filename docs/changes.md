@@ -57,3 +57,11 @@ The proof of [(4.7)](../FreeNumerator/Sites.lean) uses signed differences $j$ an
 For [(4.8)](../FreeNumerator/Sampling.lean) a greedy selection retains a separated set of samples in decreasing order of weight. Its weighted sum multiplied by the largest neighbourhood size dominates the original sum. Applying the finite rational large sieve to the square of the polynomial yields a factor $116 R_g$ on the retained set. The argument keeps repeated points and requires only rational samples, as in the application. This removes differentiation from the proof.
 
 The [combination](../FreeNumerator/Joint.lean) with Lemma 6.1 and the [parameter estimate](../FreeNumerator/Shared.lean) work with fourth powers. Both contributions at shared prime powers follow from $E t_0\sqrt{s_0}\le 7g s_0^2$ for $s_0\ge t_0$.
+
+## Common prime powers
+
+The [split](../FreeNumerator/Common.lean) in (4.4) can be computed as $s_0=(s,t^s)$ and $t_0=(t,s^t)$. The proof uses the maximality of these divisors and the elementary inclusion of sets of prime divisors. No factorization algorithm is needed.
+
+[Reindexing](../FreeNumerator/Recode.lean) gives an explicit bijection between active triples $(v,n,h)$ before the change of variables and $(v,r,h)$ afterwards. Both directions use the actual coprimality tests. The proof of the [two phases](../FreeNumerator/Transfer.lean) divides by units only and never inverts $r$ at a common prime.
+
+The [regular off-diagonal estimate](../FreeNumerator/OffSum.lean) includes the sum (7.2) with the original quadratic constraint on the outer weight. Its proof uses the [power stripping bound](../FreeNumerator/Smooth.lean) in place of the Euler product.
