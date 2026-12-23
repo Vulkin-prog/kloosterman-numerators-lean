@@ -6,5 +6,6 @@ public import FreeNumerator.Reciprocal
 public import FreeNumerator.Parseval
 public import FreeNumerator.Blocks
 public import FreeNumerator.Free
+public import FreeNumerator.Small
 public import PaperP1.Arithmetic.DivisorSubpolynomial
 public import rml.weil
