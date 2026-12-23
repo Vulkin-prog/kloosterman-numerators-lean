@@ -7,7 +7,7 @@
 | 1.1 | Balanced convolution in arbitrary classes | Open |
 | 1.2 | Twisted convolution, local correction and product cutoff | Open |
 | 2.1 | Maximal free numerator estimate | Open |
-| 2.2 | Blocks of frequencies | [Regular off-diagonal](../FreeNumerator/OffSum.lean) proved, amplification in progress |
+| 2.2 | Blocks of frequencies | [Proved](../FreeNumerator/Blocks.lean) · `prop_2_2` |
 | 5.1 | Removing rational roots | [Proved](../FreeNumerator/RootRemoval.lean) · `lemma_5_1` |
 | 5.2 | Lists at a selected root | [Proved](../FreeNumerator/Coincidences.lean) · `List4.lemma_5_2` |
 | 6.1 | Completed fourth moment | [Proved](../FreeNumerator/Parseval.lean) · `lemma_6_1_integral` |

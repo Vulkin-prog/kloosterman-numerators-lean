@@ -65,3 +65,11 @@ The [split](../FreeNumerator/Common.lean) in (4.4) can be computed as $s_0=(s,t^
 [Reindexing](../FreeNumerator/Recode.lean) gives an explicit bijection between active triples $(v,n,h)$ before the change of variables and $(v,r,h)$ afterwards. Both directions use the actual coprimality tests. The proof of the [two phases](../FreeNumerator/Transfer.lean) divides by units only and never inverts $r$ at a common prime.
 
 The [regular off-diagonal estimate](../FreeNumerator/OffSum.lean) includes the sum (7.2) with the original quadratic constraint on the outer weight. Its proof uses the [power stripping bound](../FreeNumerator/Smooth.lean) in place of the Euler product.
+
+## Proposition 2.2 without the lower logarithmic cutoff
+
+The [finite estimate](../FreeNumerator/Blocks.lean) requires $Q,N\ge 1$ and $1\le H\le\min(U,128QU/N,\sqrt Q)$. With $U\le(2QN)^4$ the loss is $O_\eta((2QN)^\eta)$ and the three terms on the right are unchanged. In particular the lower restriction $(\log(2QN))^4\le U$ can be omitted from Proposition 2.2.
+
+Here is why the extension costs no power. Choose one subpolynomial allowance $L$ for divisor counts, logarithms and the common-prime estimates. If $U\le L^2$, the trivial bound is absorbed by $L\sqrt{(1+N/Q)/U}$. Otherwise the [elementary prime count](../FreeNumerator/PrimeSet.lean) gives at least $4U/\log U$ primes in $(U,64U]$. Removing the primes dividing $n$ costs at most $L$. This leaves at least $U/L$ choices. The wider interval replaces $4QU/N$ by $128QU/N$ in the bound on differences. All factors of 128 are absolute.
+
+[Interval removal](../FreeNumerator/Remove.lean) uses a finite Fourier expansion modulo $\lfloor 2N\rfloor+1$. The sum of the common majorant is at most $3+2\log(\lfloor 2N\rfloor+1)$. This works for empty intervals and a different subinterval for every pair $(s,h)$.
