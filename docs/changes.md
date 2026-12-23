@@ -91,3 +91,9 @@ Apply Cauchy over the Möbius divisors $g\mid(q,b)$ **before** summing over the 
 The [pointwise Fourier identity](../FreeNumerator/Center.lean) uses the uniform projection on units and the Ramanujan sum. [Uniqueness on the circle](../FreeNumerator/Nearby.lean) and [the explicit local term](../FreeNumerator/Correction.lean) hold as soon as $2D^2\sqrt D<M$. The zero frequency is included. Each [error term](../FreeNumerator/Expansion.lean) is defined before summing over $n$, so the interval of $m$ may depend on $n$.
 
 One can dispense with the harmonic sum over all fractions of denominator at most $D$ in §9. Work separately at each $d\mid q$. At most one residue lies at distance less than $1/(2d)$ from the twist. Away from the local window this one costs at most $M/(q\sqrt D)$. Each of the remaining at most $d$ residues costs at most $d/q$. [Summing over divisors](../FreeNumerator/Small.lean) gives $\tau(q)(M/\sqrt D+D^2)/q$ for the sum of absolute weights. This gives the same powers with subpolynomial losses.
+
+## Signed blocks in §9
+
+Use the [integer offset](../FreeNumerator/Offsets.lean) $h=k+q\operatorname{round}(\xi-k/q)-\operatorname{round}(q\xi)$. This makes the distance identity exact even in a tie. The bound $|h|\le q\lVert\xi-k/q\rVert_{\mathbb T}+1/2$ gives the weight $1/H$ on each signed block. A common shift and a position in $[0,H)$ [encode all retained terms](../FreeNumerator/ToBlock.lean). [The exceptional positions](../FreeNumerator/Sparse.lean) inject into the divisors of $q$.
+
+[Parseval with fibers](../FreeNumerator/Spectrum.lean) gives $q+2N$ in place of $q+N$ by counting in $(0,2N]$. The [joint bound](../FreeNumerator/Rectangle.lean) is homogeneous in the common sequence. For each width the proof permits a separate choice between the trivial bound, Parseval and the block estimate. All four local choices, including the real twist, can vary independently across moduli.
