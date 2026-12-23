@@ -14,7 +14,7 @@ PaperP1/
 Selected files from Brice Pouly's paper-p1-lean (Apache-2.0)
 https://github.com/Vulkin-prog/paper-p1-lean/tree/67f875699ea5bb249823294259d81bddda0f16c8
 See also source notices inside those files for the Paper C origins.
-Adaptations to imports and the real exponential API are marked in place.
+Adaptations to the real exponential API are marked in place.
 
 rml/
 Charlie Dorsey (Raccoon Labs), Weil Bounds Toolkit (Apache-2.0)

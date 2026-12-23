@@ -25,3 +25,17 @@ For an integer $i>0$ the count of positive $j\le X$ with every prime factor divi
 There is a shorter alternative to enumerating the partitions of four indices. To a triple $(v,r,h)$ attach a vector supported at $v$ with value $r(P+Dh)\bmod v$, setting this value to zero for $v\mid D$. Clearing the distinct prime denominators gives an equality of two pair sums. For each fixed prime there are $O(HL^3)$ triples supported on its axis, counting all zero vectors, and $O(L^3)$ triples at each nonzero value. Here $L$ bounds the divisor functions of the relevant integers.
 
 The sum of two vectors has zero, one or two nonzero coordinates. At zero its multiplicity is bounded by the square of the number of zero vectors plus the number of triples times the nonzero multiplicity bound. For one coordinate both summands are supported on its axis. For two, the coordinates determine both nonzero values up to order. The resulting [energy estimate](../FreeNumerator/Energy.lean) gives $O(L^{12} U^2 H^2)$ lists. No reduction of $P/D$ to lowest terms is necessary. The contrast between testing a root and counting it after fixing the second modulus remains essential.
+
+## Completing a progression in §6
+
+The [complete sum bound](../FreeNumerator/Estermann.lean) proved here is
+
+$$
+ |S(a,b;q)|\le \tau(q)^3\sqrt q\sqrt{(q,a,b)}.
+$$
+
+The paper cites a result with $\tau(q)$ instead of $\tau(q)^3$. Both losses are absorbed by the same arbitrary power, including in §8. The argument keeps $q=1$ and both zero coefficients. It imports the prime bound and CRT factorization from the Weil Bounds Toolkit and supplies the general prime-power step and common-factor reduction.
+
+For $q=p^k$ with $k\ge 2$, write $q=m^2 r$ with $m=p^{\lfloor k/2\rfloor}$ and $r\in\{1,p\}$. If the inverse coefficient is a unit, average the summand at $x(1+mz)$ over $z$ modulo $q$. Since $q\mid m^3$, the inverse multiplier is exactly $1-mz+(mz)^2$. Translation by $r$ in the quadratic sum leaves only $bx^2=a\bmod m$. Relative to one solution $y$, each solution satisfies $2x=\pm2y\bmod m$. This treatment includes $p=2$. A second translation and additive orthogonality bound the squared normalized quadratic sum by $2/r$. The resulting bound is $8\sqrt q$. Interchange coefficients by inversion if necessary. A common prime in both coefficients descends by uniform averaging over lifts of units. CRT handles the remaining coprime product.
+
+The [incomplete estimate](../FreeNumerator/Reciprocal.lean) pays $1+\log q+K/q$ on a progression of $K$ consecutive terms with invertible step. The $K/q$ term accounts for the mean. This gives the estimate needed in (6.2) with the divisor loss above.

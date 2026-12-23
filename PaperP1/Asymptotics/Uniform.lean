@@ -1,7 +1,6 @@
 module
 
--- Lean 4.37.1 import path
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 
 /-!
 # Uniform asymptotic predicates used by Paper C
