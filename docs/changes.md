@@ -79,3 +79,9 @@ Here is why the extension costs no power. Choose one subpolynomial allowance $L$
 The choice of amplifier in (8.1) can omit the logarithmic multiplier by the preceding extension of Proposition 2.2. The [calculation](../FreeNumerator/UnitRate.lean) uses $U=\max(W^{1/10}(W/Y)^{-3/5},W^{1/16}Y/W)$. On the nontrivial range it satisfies $1\le U\le\max(W,Y)$.
 
 For the other estimate the [reduction of frequencies](../FreeNumerator/Fractions.lean) keeps $0/1$. The [single-modulus inequality](../FreeNumerator/UnitFourier.lean) has $\tau(d)^7$ in place of $\tau(d)^3$ due to the complete sum bound. The [additive large sieve](../FreeNumerator/Farey.lean) has constant $56Y+16W^2$ in the squared estimate. After [combining both estimates](../FreeNumerator/UnitBoth.lean) the powers in (8.4) are unchanged.
+
+## Theorem 2.1, a shorter lift
+
+The [maximum](../FreeNumerator/Maximum.lean) runs over all representatives and all subintervals, with value zero if the denominator cutoff is impossible. The [reduction](../FreeNumerator/Lower.lean) covers the trivial ring of modulus one and the zero numerator.
+
+Apply Cauchy over the Möbius divisors $g\mid(q,b)$ **before** summing over the moduli. It costs at most $\tau(q)$. Bound the square of the maximum by the [positive sum](../FreeNumerator/Descent.lean) over all possible $g,d$ with $gd\mid q$. For $d\sim W$, the number of such moduli is at most $2Q/(gW)$. The factor $g^{-2}$ from this count and the length $N/g$ absorbs the square of the crude bound $2g$ for the change in the three terms of (8.4). The [remaining energy](../FreeNumerator/LiftRate.lean) sums to at most $\sum_n\tau(n)|\beta_n|^2$. This avoids Minkowski and the separate convergence calculation after (8.5), while preserving all three powers of (2.1). The [statement](../FreeNumerator/Free.lean) permits $Q,N\ge1$ and any $D_0>0$.
