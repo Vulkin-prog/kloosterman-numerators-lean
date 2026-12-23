@@ -12,5 +12,6 @@ public import FreeNumerator.Conductors
 public import FreeNumerator.WeightCut
 public import FreeNumerator.Weights
 public import FreeNumerator.Converse
+public import FreeNumerator.Sharpness
 public import PaperP1.Arithmetic.DivisorSubpolynomial
 public import rml.weil
