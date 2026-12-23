@@ -148,3 +148,11 @@ The [summation](../FreeNumerator/Cumulative.lean) treats $q=1$ separately and us
 * In [the decomposition](../FreeNumerator/PrimeBoxes.lean), row $j$ in Lean refers to row $j+1$ of the displayed formula. All factor positions are distinguished. A box contributes once, even if it admits several choices of a long free variable. The initial dyad $(1/2,1]$ is retained.
 * The [untwisted extension after Theorem 1.2](../FreeNumerator/Untwisted.lean) keeps the quadratic term as well as both maxima. The error on any interval is at most one by completing periods and estimating the remaining subset and its complement together. This part allows an arbitrary upper cutoff for each value of the other variable.
 * [The coefficient norm](../FreeNumerator/BoxBounds.lean) follows by induction on a product of arithmetic functions. One divisor bound and one logarithmic allowance per factor suffice, with no bound on a number of ordered factorizations taken as input.
+* The [quantitative version](../FreeNumerator/Primes.lean) allows every positive $\delta$ below
+
+$$
+\max\left(\alpha-\theta,\
+\min\left(\frac{16+38\alpha-69\theta}{94},\ \frac{40(76\alpha-37)}{47\cdot78},\ \frac{16-31\theta}{110},\ \frac{20(1-\theta)}{819}\right)\right).
+$$
+
+  The proof switches at $\mu=\theta+\gamma$, with $\gamma$ just above the desired saving. For longer factors, direct counting suffices. For shorter ones, substitute this upper bound for $\mu$ in the second and fourth terms of the moving-boundary estimate, and the lower bound $\alpha$ in the other two. The strict slack absorbs the dyadic scale changes and elementary losses. In particular for $16/31<\alpha\le1$ one may go up to every $\theta<\alpha$, by the elementary argument alone. This is a result on selected terms, with no assertion about the remaining boxes or the distribution of primes as a whole.

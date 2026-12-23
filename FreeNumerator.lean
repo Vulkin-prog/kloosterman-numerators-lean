@@ -16,5 +16,6 @@ public import FreeNumerator.Sharpness
 public import FreeNumerator.FourierGrid
 public import FreeNumerator.PrimeBoxes
 public import FreeNumerator.BoxPrice
+public import FreeNumerator.Primes
 public import PaperP1.Arithmetic.DivisorSubpolynomial
 public import rml.weil
