@@ -1,0 +1,29 @@
+Kloosterman fractions with a free numerator and convolutions in arbitrary residue classes
+Lean formalization of the article by Brice Pouly
+https://doi.org/10.5281/zenodo.25572690
+
+Original Lean code in this project is distributed under Apache-2.0.
+
+FreeNumerator/Seed.lean
+Brice Pouly, Numerators.lean, 2026. CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+The twelve preliminary checks were adapted to Lean 4.37.1 and the module system.
+The original attribution and scope statement are preserved in that file.
+
+PaperP1/
+Selected files from Brice Pouly's paper-p1-lean (Apache-2.0)
+https://github.com/Vulkin-prog/paper-p1-lean/tree/67f875699ea5bb249823294259d81bddda0f16c8
+See also source notices inside those files for the Paper C origins.
+Adaptations to imports and the real exponential API are marked in place.
+
+rml/
+Charlie Dorsey (Raccoon Labs), Weil Bounds Toolkit (Apache-2.0)
+https://github.com/charliedorsey/weil-bounds-toolkit/tree/7adcd23667b063ae54cc0e8707c89ce259e8fd31
+Ported the source dependencies of rml.weil to the Lean 4.37.1 module system.
+Changes include narrower imports, updated names for induction and finite
+field results and separate axiom checks. The prime estimate follows Harcos's
+exposition of the Carlitz and Stepanov arguments.
+Related registry entry for the original toolkit PALOMAR-2026-11-03-000018.
+
+The dependencies named in lake-manifest.json retain their respective licenses.
+Lean proofs were prepared with substantial assistance from OpenAI Codex (GPT-6).

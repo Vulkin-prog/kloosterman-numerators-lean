@@ -1,0 +1,17 @@
+# Proof map
+
+[The twelve preliminary checks](../FreeNumerator/Seed.lean) cover finite identities and comparisons of exponents. The public target consists of the following eleven numbered results.
+
+| Result | Subject | Status |
+| --- | --- | --- |
+| 1.1 | Balanced convolution in arbitrary classes | Open |
+| 1.2 | Twisted convolution, local correction and product cutoff | Open |
+| 2.1 | Maximal free numerator estimate | Open |
+| 2.2 | Blocks of frequencies | Open |
+| 5.1 | Removing rational roots | [GCD average](../FreeNumerator/Gcd.lean) and finite removal proved |
+| 5.2 | Lists at a selected root | Open |
+| 6.1 | Completed fourth moment | [Prime Weil estimate and CRT](../rml/weil.lean) proved |
+| 11.1 | Comparing additive and conductor cutoffs | Open |
+| 12.1 | Fourier weights and Siegel–Walfisz estimates | Open |
+| 12.2 | Converse for pure phases | Open |
+| 13.1 | Long free factors in the Heath-Brown identity | Open |
