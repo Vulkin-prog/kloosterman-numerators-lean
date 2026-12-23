@@ -133,3 +133,6 @@ The [summation](../FreeNumerator/Cumulative.lean) treats $q=1$ separately and us
 ### Section 12, Fourier weights
 
 [FourierNorm](../FreeNumerator/FourierNorm.lean) uses a complex vector measure on the actual circle, the bilinear pairing given by complex multiplication and the variation measure. The Dirac measure realizes cost one for a single phase. Only the estimate of the additive tail pays the Fourier norm. [The cutoff estimate](../FreeNumerator/WeightCut.lean) inherits the enlarged range of Proposition 11.1 and works with log exponent 10. The exponent in the power term is unchanged.
+
+* [Möbius inversion in the level](../FreeNumerator/TwistSmall.lean) gives $\mu(g)\mathbf{1}_{g\mid n}=\sum_{e\mid g}\mu(g/e)\mathbf{1}_{(n,e)=1}$. This works for every g. It removes the need to separate squarefree values or to estimate the tail of a divisor series. A second-moment bound for the divisor count suffices.
+* To recover a saving of $\mathcal L^{-B}$, put $P=5B+45$. It suffices to test nonprincipal characters up to $\mathcal L^{2(B+10)+2P}$ with relative error at most $T\mathcal L^{-3P}$ on all subintervals. The side satisfying this finite test can depend on the modulus, with the same T. The cutoff is clipped at $X^{1/64}$ so the proof covers all $X\ge16$ uniformly.
