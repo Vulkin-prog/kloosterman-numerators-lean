@@ -10,7 +10,7 @@
 | 2.2 | Blocks of frequencies | Open |
 | 5.1 | Removing rational roots | [Proved](../FreeNumerator/RootRemoval.lean) · `lemma_5_1` |
 | 5.2 | Lists at a selected root | [Proved](../FreeNumerator/Coincidences.lean) · `List4.lemma_5_2` |
-| 6.1 | Completed fourth moment | [Complete sums](../FreeNumerator/Estermann.lean) and [progression completion](../FreeNumerator/Reciprocal.lean) proved |
+| 6.1 | Completed fourth moment | [(6.3)](../FreeNumerator/CompletedRow.lean) proved, fourth moment in progress |
 | 11.1 | Comparing additive and conductor cutoffs | Open |
 | 12.1 | Fourier weights and Siegel–Walfisz estimates | Open |
 | 12.2 | Converse for pure phases | Open |

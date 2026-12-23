@@ -39,3 +39,7 @@ The paper cites a result with $\tau(q)$ instead of $\tau(q)^3$. Both losses are 
 For $q=p^k$ with $k\ge 2$, write $q=m^2 r$ with $m=p^{\lfloor k/2\rfloor}$ and $r\in\{1,p\}$. If the inverse coefficient is a unit, average the summand at $x(1+mz)$ over $z$ modulo $q$. Since $q\mid m^3$, the inverse multiplier is exactly $1-mz+(mz)^2$. Translation by $r$ in the quadratic sum leaves only $bx^2=a\bmod m$. Relative to one solution $y$, each solution satisfies $2x=\pm2y\bmod m$. This treatment includes $p=2$. A second translation and additive orthogonality bound the squared normalized quadratic sum by $2/r$. The resulting bound is $8\sqrt q$. Interchange coefficients by inversion if necessary. A common prime in both coefficients descends by uniform averaging over lifts of units. CRT handles the remaining coprime product.
 
 The [incomplete estimate](../FreeNumerator/Reciprocal.lean) pays $1+\log q+K/q$ on a progression of $K$ consecutive terms with invertible step. The $K/q$ term accounts for the mean. This gives the estimate needed in (6.2) with the divisor loss above.
+
+## The classes in (6.3)
+
+The [row estimate](../FreeNumerator/CompletedRow.lean) allows the shared phases and coefficients to be replaced by any function of the triple and the residue of $n$ modulo $w$, bounded in absolute value by one. The proof first counts the classes modulo $Cw$ and sums their lengths before bounding the result. It remains valid when $C$ and $w$ have common factors. The extra divisibility conditions in Möbius inversion use a least common multiple as step.
