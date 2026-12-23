@@ -13,5 +13,5 @@
 | 6.1 | Completed fourth moment | [Proved](../FreeNumerator/Parseval.lean) · `lemma_6_1_integral` |
 | 11.1 | Comparing additive and conductor cutoffs | [Proved](../FreeNumerator/Conductors.lean) · `Conduct.prop_11_1` |
 | 12.1 | Fourier weights and Siegel–Walfisz estimates | [Cutoff](../FreeNumerator/WeightCut.lean) · `Weights.thm_12_1_cut` and [restoration](../FreeNumerator/Weights.lean) · `Weights.thm_12_1_sw` proved |
-| 12.2 | Converse for pure phases | Open |
+| 12.2 | Converse for pure phases | [Proved](../FreeNumerator/Converse.lean) · `Weights.cor_12_2` |
 | 13.1 | Long free factors in the Heath-Brown identity | Open |
