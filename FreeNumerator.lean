@@ -14,5 +14,6 @@ public import FreeNumerator.Weights
 public import FreeNumerator.Converse
 public import FreeNumerator.Sharpness
 public import FreeNumerator.FourierGrid
+public import FreeNumerator.PrimeBoxes
 public import PaperP1.Arithmetic.DivisorSubpolynomial
 public import rml.weil
