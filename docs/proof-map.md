@@ -8,7 +8,7 @@
 | 1.2 | Twisted convolution, local correction and product cutoff | Open |
 | 2.1 | Maximal free numerator estimate | Open |
 | 2.2 | Blocks of frequencies | Open |
-| 5.1 | Removing rational roots | [GCD average](../FreeNumerator/Gcd.lean) and finite removal proved |
+| 5.1 | Removing rational roots | [Proved](../FreeNumerator/RootRemoval.lean) · `lemma_5_1` |
 | 5.2 | Lists at a selected root | Open |
 | 6.1 | Completed fourth moment | [Prime Weil estimate and CRT](../rml/weil.lean) proved |
 | 11.1 | Comparing additive and conductor cutoffs | Open |
