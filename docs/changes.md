@@ -19,3 +19,9 @@ The selection quantifier covers *every* way to break ties among largest classes.
 ## Shared primes in §7
 
 For an integer $i>0$ the count of positive $j\le X$ with every prime factor dividing $i$ is at most $X^{1/k}\tau(i^k)$, for every positive integer $k$. Indeed write $j=b^k d$ by removing prime kth powers while possible. Then $d\mid i^k$. This finite bound replaces the Euler product in the proof of (7.2), even allowing proper subsets of the prime support.
+
+## Lemma 5.2
+
+There is a shorter alternative to enumerating the partitions of four indices. To a triple $(v,r,h)$ attach a vector supported at $v$ with value $r(P+Dh)\bmod v$, setting this value to zero for $v\mid D$. Clearing the distinct prime denominators gives an equality of two pair sums. For each fixed prime there are $O(HL^3)$ triples supported on its axis, counting all zero vectors, and $O(L^3)$ triples at each nonzero value. Here $L$ bounds the divisor functions of the relevant integers.
+
+The sum of two vectors has zero, one or two nonzero coordinates. At zero its multiplicity is bounded by the square of the number of zero vectors plus the number of triples times the nonzero multiplicity bound. For one coordinate both summands are supported on its axis. For two, the coordinates determine both nonzero values up to order. The resulting [energy estimate](../FreeNumerator/Energy.lean) gives $O(L^{12} U^2 H^2)$ lists. No reduction of $P/D$ to lowest terms is necessary. The contrast between testing a root and counting it after fixing the second modulus remains essential.
