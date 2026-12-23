@@ -43,3 +43,9 @@ The [incomplete estimate](../FreeNumerator/Reciprocal.lean) pays $1+\log q+K/q$ 
 ## The classes in (6.3)
 
 The [row estimate](../FreeNumerator/CompletedRow.lean) allows the shared phases and coefficients to be replaced by any function of the triple and the residue of $n$ modulo $w$, bounded in absolute value by one. The proof first counts the classes modulo $Cw$ and sums their lengths before bounding the result. It remains valid when $C$ and $w$ have common factors. The extra divisibility conditions in Möbius inversion use a least common multiple as step.
+
+## The fourth moment
+
+[Lemma 6.1](../FreeNumerator/Parseval.lean) is stated with a Lebesgue integral over $[0,1]$ and a finite set of shared frequencies. The intermediate [Parseval form](../FreeNumerator/Fourth.lean) can be used without integration. Both results permit a different admissible subset of the first dyad and real endpoints. They hold for primes $H<v\le 64U$, leaving room to use elementary bounds for the prime counting function in the amplification.
+
+Only active triples enter the [root counts](../FreeNumerator/Active.lean). On this support the nonzero divisor target is automatically $r n$ with $n>0$. No extra nonvanishing hypothesis is needed. The [allocation](../FreeNumerator/Allocation.lean) makes the choice of roots before any tests on $b$. For the exceptional case the count saves a whole factor of $H$, so the coarse replacement of $\sqrt H$ by $H$ also suffices.
