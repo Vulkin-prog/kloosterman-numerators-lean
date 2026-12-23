@@ -10,6 +10,7 @@ public import FreeNumerator.FreeValue
 public import FreeNumerator.Balanced
 public import FreeNumerator.IntervalsLift
 public import FreeNumerator.Conductors
+public import FreeNumerator.TailExample
 public import FreeNumerator.WeightCut
 public import FreeNumerator.Weights
 public import FreeNumerator.Converse

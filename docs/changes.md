@@ -178,3 +178,7 @@ Two applications of Cauchy's inequality give the displayed result. It removes th
 ## The example at modulus three
 
 For arbitrary nonnegative real scales, the [opening example](../FreeNumerator/ModThree.lean) differs from $i\sqrt{3}MN/18$ by at most $12M+2N$. Summation by complete periods controls both endpoint errors, including dyads containing fewer than three integers.
+
+## The balanced example in §11
+
+For the proposed $D_1=X^{1/2-1/138-\sigma/2}$ and $1\le Q\le X^{35/69}$, the [second term](../FreeNumerator/TailExample.lean) inside the logarithmic factor in Proposition 11.1 is at most $\sqrt2 X^{-\sigma/4}$. The strict inequality $(q,k)<X^{1/69+\sigma}$ on the additive tail holds as soon as $X^{\sigma/2}\ge 2$. At [prime moduli](../FreeNumerator/LocalPrime.lean) above any denominator cutoff, this tail contains all nonzero frequencies. The local correction in §1 vanishes there for every phase and every window width.
