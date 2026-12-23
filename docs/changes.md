@@ -73,3 +73,9 @@ The [finite estimate](../FreeNumerator/Blocks.lean) requires $Q,N\ge 1$ and $1\l
 Here is why the extension costs no power. Choose one subpolynomial allowance $L$ for divisor counts, logarithms and the common-prime estimates. If $U\le L^2$, the trivial bound is absorbed by $L\sqrt{(1+N/Q)/U}$. Otherwise the [elementary prime count](../FreeNumerator/PrimeSet.lean) gives at least $4U/\log U$ primes in $(U,64U]$. Removing the primes dividing $n$ costs at most $L$. This leaves at least $U/L$ choices. The wider interval replaces $4QU/N$ by $128QU/N$ in the bound on differences. All factors of 128 are absolute.
 
 [Interval removal](../FreeNumerator/Remove.lean) uses a finite Fourier expansion modulo $\lfloor 2N\rfloor+1$. The sum of the common majorant is at most $3+2\log(\lfloor 2N\rfloor+1)$. This works for empty intervals and a different subinterval for every pair $(s,h)$.
+
+## Unit numerators in §8
+
+The choice of amplifier in (8.1) can omit the logarithmic multiplier by the preceding extension of Proposition 2.2. The [calculation](../FreeNumerator/UnitRate.lean) uses $U=\max(W^{1/10}(W/Y)^{-3/5},W^{1/16}Y/W)$. On the nontrivial range it satisfies $1\le U\le\max(W,Y)$.
+
+For the other estimate the [reduction of frequencies](../FreeNumerator/Fractions.lean) keeps $0/1$. The [single-modulus inequality](../FreeNumerator/UnitFourier.lean) has $\tau(d)^7$ in place of $\tau(d)^3$ due to the complete sum bound. The [additive large sieve](../FreeNumerator/Farey.lean) has constant $56Y+16W^2$ in the squared estimate. After [combining both estimates](../FreeNumerator/UnitBoth.lean) the powers in (8.4) are unchanged.
