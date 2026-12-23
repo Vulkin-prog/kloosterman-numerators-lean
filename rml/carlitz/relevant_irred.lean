@@ -51,7 +51,7 @@ lemma classToRelevant_surjective
     Function.Surjective (classToRelevant p n) := by
   intro P
   rcases P with ⟨P, hmonic, hirr, hdeg⟩
-  letI : Fact (Irreducible P) := ⟨hirr⟩
+  let : Fact (Irreducible P) := ⟨hirr⟩
   let KP := AdjoinRoot P
   have hfinK :
       Module.finrank (Fp p) KP = P.natDegree := by

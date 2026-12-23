@@ -13,24 +13,9 @@ open ZMod Real PrimeVariance
 variable {X L Q M N P D W Y K U H T : ℝ} {β : ℕ → ℂ}
   {q k d v c m n a b : ℕ} {I J : Finset ℕ} {ξ : ℝ}
 
-
-/-- The four choices in a rectangular sum. No compatibility is imposed across q. -/
-structure Trial where
-  c : ℕ
-  ξ : ℝ
-  I : Finset ℕ
-  J : Finset ℕ
-
-structure Trial.Ok (w : Trial) (M N : ℝ) (q : ℕ) : Prop where
-  cop : w.c.Coprime q
-  first : Segment N w.I
-  second : Segment M w.J
-
 structure Family (Q M N P : ℝ) (z : ℕ → Trial) : Prop where
   ok : ∀ q ∈ box Q, (z q).Ok M N q
   short : ∀ q ∈ box Q, ((z q).J.card:ℝ) ≤ P
-
-def rms (Q : ℝ) (f : ℕ → ℂ) := √Q * l2 (box Q) f
 
 theorem rms_nn (Q : ℝ) (f : ℕ → ℂ) : 0 ≤ rms Q f := mul_nonneg (sqrt_nonneg _) (l2_nn ..)
 

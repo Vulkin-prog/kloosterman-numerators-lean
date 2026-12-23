@@ -39,7 +39,7 @@ lemma minpoly_coeff_zero_ne_zero_of_ne_zero
 
 lemma adjoin_inv_eq_adjoin
     {K L : Type*} [Field K] [Field L] [Algebra K L]
-    {x : L} (hx : x ≠ 0) :
+    {x : L} (_hx : x ≠ 0) :
     IntermediateField.adjoin K ({x⁻¹} : Set L) =
       IntermediateField.adjoin K ({x} : Set L) := by
   apply le_antisymm
@@ -58,7 +58,7 @@ lemma adjoin_inv_eq_adjoin
       IntermediateField.mem_adjoin_simple_self K x⁻¹
     have hinv :=
       (IntermediateField.adjoin K ({x⁻¹} : Set L)).inv_mem hxin
-    simpa [hx] using hinv
+    simpa using hinv
 
 lemma minpoly_inv_natDegree_eq
     {K L : Type*} [Field K] [Field L] [Algebra K L]
@@ -102,7 +102,7 @@ lemma invMinpolyCandidate_aeval_inv
     {K L : Type*} [Field K] [Field L] [Algebra K L]
     [FiniteDimensional K L] {x : L} (hx : x ≠ 0) :
     Polynomial.aeval x⁻¹ (invMinpolyCandidate K L x) = 0 := by
-  letI : Invertible x := invertibleOfNonzero hx
+  let : Invertible x := invertibleOfNonzero hx
   unfold invMinpolyCandidate
   rw [Polynomial.aeval_mul, Polynomial.aeval_C]
   apply mul_eq_zero_of_right

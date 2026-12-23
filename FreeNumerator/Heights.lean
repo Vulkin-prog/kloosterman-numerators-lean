@@ -10,23 +10,6 @@ namespace FreeNumerator
 @[expose] public section
 
 open List4 Numerators
-abbrev Rows := (a : ℕ) → Row a
-
-structure Batch (S : Finset Tr) (s : Finset ℕ) (rows : Rows)
-    (X A B W U H R : ℝ) : Prop where
-  win : Window S U H R
-  base : 2 ≤ X
-  apos : 0 < A
-  bpos : 0 ≤ B
-  wpos : 0 ≤ W
-  amax : 2*A ≤ X
-  vmax : 64*U ≤ X
-  rmax : R ≤ X
-  sub : s ⊆ box A
-  valid : ∀ a ∈ s, (rows a).Valid S H
-  w : ∀ a ∈ s, ((rows a).w : ℝ) ≤ W
-  u : ∀ a ∈ s, ((rows a).u : ℝ) ≤ X
-  n : ∀ a ∈ s, 0 ≤ (rows a).N ∧ 2*(rows a).N ≤ X
 
 namespace Batch
 variable {S : Finset Tr} {s : Finset ℕ} {rows : Rows} {X A B W U H R L : ℝ}

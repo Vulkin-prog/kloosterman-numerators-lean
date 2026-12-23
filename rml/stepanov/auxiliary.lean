@@ -118,7 +118,7 @@ theorem polynomial_block_sum_eq_zero_iff
       · intro i hi hij
         simp only [Finset.mem_range] at hi
         by_cases hijlt : i < j
-        · rw [coeff_mul_X_pow', if_pos]
+        · rw [coeff_mul_X_pow', ite_eq_left]
           · apply coeff_eq_zero_of_natDegree_lt
             have hmul : (i + 1) * q ≤ j * q :=
               Nat.mul_le_mul_right q (Nat.succ_le_iff.2 hijlt)
@@ -133,7 +133,7 @@ theorem polynomial_block_sum_eq_zero_iff
           · have hmul : i * q ≤ j * q :=
               Nat.mul_le_mul_right q (Nat.le_of_lt hijlt)
             exact hmul.trans (Nat.le_add_left _ _)
-        · rw [coeff_mul_X_pow', if_neg]
+        · rw [coeff_mul_X_pow', ite_eq_right]
           have hji : j < i :=
             lt_of_le_of_ne (Nat.le_of_not_gt hijlt) hij.symm
           have hmul : (j + 1) * q ≤ i * q :=
@@ -170,7 +170,7 @@ theorem X_pow_dvd_first_nonzero_polynomial_block
     simp only [Finset.mem_range] at hj
     by_cases hji_lt : j < i
     · rw [hprev j hji_lt, zero_mul, coeff_zero]
-    · rw [coeff_mul_X_pow', if_neg]
+    · rw [coeff_mul_X_pow', ite_eq_right]
       have hij : i < j :=
         lt_of_le_of_ne (Nat.le_of_not_gt hji_lt) hji.symm
       have hmul : (i + 1) * q ≤ j * q :=
@@ -198,7 +198,7 @@ theorem X_card_pow_dvd_pow_card_sub_C_coeff_zero
   · have hndvd : ¬ Fintype.card F ∣ n := by
       intro hdvd
       exact hn0 (Nat.eq_zero_of_dvd_of_lt hdvd hn)
-    rw [if_neg hndvd, zero_sub, coeff_C]
+    rw [ite_eq_right hndvd, zero_sub, coeff_C]
     simp [hn0]
 
 /-- Squaring the first-block congruence and applying finite-field
@@ -329,7 +329,7 @@ theorem X_pow_dvd_first_fin_polynomial_block
   · intro j _hj hji
     by_cases hji_lt : (j : ℕ) < i
     · rw [hprev j hji_lt, zero_mul, coeff_zero]
-    · rw [coeff_mul_X_pow', if_neg]
+    · rw [coeff_mul_X_pow', ite_eq_right]
       have hij : (i : ℕ) < j := lt_of_le_of_ne
         (Nat.le_of_not_gt hji_lt) (fun h ↦ hji (Fin.ext h.symm))
       have hmul : ((i : ℕ) + 1) * q ≤ (j : ℕ) * q :=

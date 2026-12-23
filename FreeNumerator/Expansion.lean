@@ -12,21 +12,8 @@ open ZMod Real PrimeVariance
 variable {X L Q M N P D W Y K U H T : ℝ} {β : ℕ → ℂ}
   {q k d v c m n a b : ℕ} {I J : Finset ℕ} {ξ : ℝ}
 
-
-/-- A rectangle, with the common coefficient sequence on the n-variable. -/
-def rectangle (β : ℕ → ℂ) (I J : Finset ℕ) (f : ℕ → ℕ → ℂ) :=
-  ∑ n ∈ I, β n * ∑ m ∈ J, f m n
-
-def residual (M D ξ : ℝ) (q c m n : ℕ) :=
-  phase (m*ξ)*(delta q c (m*n) - localCoeff M D ξ q c m n)
-
-def highSet (D : ℝ) (q : ℕ) := (range q).filter fun k => D < (denom q k:ℝ)
 def smallSet (M D ξ : ℝ) (q : ℕ) := (range q).filter fun k =>
   (denom q k:ℝ) ≤ D ∧ √D/M < circ (ξ-(k:ℝ)/q)
-
-/-- The coefficient of H_q(D), without the two weights. -/
-def upper (D : ℝ) (q c m n : ℕ) :=
-  (q:ℂ)⁻¹ * ∑ k ∈ highSet D q, conj (ray q k m)*recPhase q ((c:ZMod q)*k) n
 
 def pureUpper (D ξ : ℝ) (q c m n : ℕ) := phase (m*ξ)*upper D q c m n
 

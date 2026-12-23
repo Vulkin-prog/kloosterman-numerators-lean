@@ -18,12 +18,6 @@ variable {u : Region} {z : Data} {α : ℕ → ℂ} {ξ₀ : ℕ → ℝ} {mode 
 open DirichletCharacter
 variable {t P₀ : ℝ} {χ : DC q} {ψ : DC f}
 
-
-/-- A finite interval Siegel–Walfisz condition at level H with relative error t. -/
-def SW (Y H t : ℝ) (α : ℕ → ℂ) :=
-  ∀ (f : ℕ), 0 < f → (f:ℝ) ≤ H → ∀ ψ : DC f, ψ ≠ 1 →
-    ∀ I : Finset ℕ, Segment Y I → ‖twistI α I ψ‖ ≤ t*Y
-
 /-- Möbius inversion with respect to the level works even when g is
 not squarefree. The factor μ(g) is included in the identity. -/
 theorem invert_multiples (hg : 0 < g) (I : Finset ℕ) (b : ℕ → ℂ) :

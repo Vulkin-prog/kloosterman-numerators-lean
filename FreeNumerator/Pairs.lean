@@ -10,12 +10,6 @@ namespace FreeNumerator
 
 abbrev Vec := (p : ℕ) → ZMod p
 
-/-- Two ordered pairs, as in the expansion of a fourth moment. -/
-abbrev Quad (α : Type*) := (α × α) × (α × α)
-
-def quads {α : Type*} (s : Finset α) : Finset (Quad α) :=
-  (s ×ˢ s) ×ˢ (s ×ˢ s)
-
 theorem mem_quads {α : Type*} {s : Finset α} {x : Quad α} :
     x ∈ quads s ↔ (x.1.1 ∈ s ∧ x.1.2 ∈ s) ∧ (x.2.1 ∈ s ∧ x.2.2 ∈ s) := by
   simp only [quads,mem_product]

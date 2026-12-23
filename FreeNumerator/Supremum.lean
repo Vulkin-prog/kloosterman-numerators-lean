@@ -15,12 +15,7 @@ open Bands List4
 variable {r : ℕ × Bool} {z : ℕ → Trial} {w : Trial} {V : ℝ} {S : Finset ℕ}
 variable {A R F B E Z η ε ω δ μ θ Q₀ : ℝ}
 
-
 variable {ι : Type*} {R₀ : ℕ → ι → Prop} {g : ℕ → ι → ℂ}
-
-def measureQ (Q : ℝ) (f : ℕ → ℝ) := √(Q * ∑ q ∈ box Q, f q ^ 2)
-def envelope (R : ℕ → ι → Prop) (f : ℕ → ι → ℂ) (q : ℕ) :=
-  sSup {x : ℝ | ∃ w, R q w ∧ x = ‖f q w‖}
 
 theorem measureQ_rms (hq : 0 ≤ Q) (f : ℕ → ℂ) :
     measureQ Q (fun q => ‖f q‖) = rms Q f := sqrt_mul hq _
@@ -78,10 +73,6 @@ theorem measureQ_envelope (hq : 0 < Q) (hb : 0 ≤ B)
 def plainTrial : Trial := ⟨1,0,∅,∅⟩
 lemma plain_ok (M N : ℝ) (q : ℕ) : plainTrial.Ok M N q :=
   ⟨Nat.coprime_one_left _,Segment.empty _,Segment.empty _⟩
-
-def twistedMax (M N : ℝ) (β : ℕ → ℂ) :=
-  envelope (fun q (w : Trial) => w.Ok M N q) fun q w =>
-    rectangle β w.I w.J (residual M (cutoff (M*N)) w.ξ q w.c)
 
 /-- Theorem 1.2(i), with the supremum taken before the sum of squares. -/
 theorem thm_1_2_i (hη : 0 < η) :

@@ -11,13 +11,6 @@ namespace FreeNumerator
 
 open List4
 
-/-- K_q(b;I), with zero extension off the units. -/
-def Ksum (β : ℕ → ℂ) (q : ℕ) (b : ℤ) (I : Finset ℕ) :=
-  ∑ n ∈ I, β n * recPhase q (b:ZMod q) n
-
-def bilinear (Q H : ℝ) (d : Block) (I : ℕ → ℕ → Finset ℕ) (lam β : ℕ → ℂ) :=
-  ∑ s ∈ box Q, lam s * ∑ h ∈ freqs H, d.γ s h * Ksum β s (d.num s h) (I s h)
-
 namespace Block
 
 def modulate (d : Block) (a : (ℕ × ℕ) → ℂ) : Block :=

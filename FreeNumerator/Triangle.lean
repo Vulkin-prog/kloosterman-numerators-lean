@@ -15,10 +15,7 @@ open Bands List4
 variable {r : ℕ × Bool} {z : ℕ → Trial} {w : Trial} {V : ℝ} {S : Finset ℕ}
 variable {A R F B E Z η ε ω δ μ θ Q₀ : ℝ}
 
-
-def triRate (Q M N : ℝ) := (Q^69/(M^54*N^16))^(1/80:ℝ)
 def triU (Q M N : ℝ) := Q^(1/10:ℝ)*(Q/N)^(-(3/5:ℝ))*(Q/M)^(-(2/5:ℝ))
-def cutoff (X : ℝ) := X^(1/16:ℝ)
 
 structure Triangle (Q M N : ℝ) : Prop where
   m : 1 ≤ M

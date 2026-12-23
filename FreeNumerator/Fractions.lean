@@ -12,10 +12,7 @@ open ZMod
 
 variable {q d a v : ℕ} {M : Type*} [AddCommMonoid M]
 
-def units (d : ℕ) := (range d).filter fun v => v.Coprime d
-def denom (q a : ℕ) := q / q.gcd a
 def numer (q a : ℕ) := a / q.gcd a
-def liftNum (q d v : ℕ) := q / d * v
 
 theorem unit_card (d : ℕ) : (units d).card ≤ d :=
   (card_filter_le ..).trans_eq (card_range _)

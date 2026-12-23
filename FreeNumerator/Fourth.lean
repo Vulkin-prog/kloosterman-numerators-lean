@@ -10,9 +10,6 @@ namespace FreeNumerator
 
 open Real Batch
 
-def term6 (A B W U H R : ℝ) :=
-  U^2*H^2 + U^4*H^4*R^3 / √A * (1+W*A/B)
-
 variable {S : Finset Tr} {s : Finset ℕ} {rows : Rows} {X A B W U H R L : ℝ}
 
 theorem term6_nn (ha : 0 ≤ A) (hb : 0 ≤ B) (hw : 0 ≤ W) (hr : 0 ≤ R) :
@@ -34,7 +31,7 @@ theorem bill_6 (hL : Scale X L) (ha : 0 < A) (hb : 0 < B) (hw : 0 ≤ W) (hr : 0
   · have hs : 0 < √A := by positivity
     calc
       _ = L^7 * (6*2^34) * (A*B * (U^4*H^4*R^3 / √A * (1+W*A/B))) := by
-        unfold broad front
+        unfold broad Batch.front
         field_simp
         rw [sq_sqrt ha.le]
         ring
@@ -80,4 +77,3 @@ theorem lemma_6_1 {ι : Type*} {ε : ℝ} (he : 0 < ε) : ∃ C : ℝ, 1 ≤ C �
   obtain ⟨L,hL,hb'⟩ := h X hx
   exact (fourth_bound hy hL hb).trans (mul_le_mul_of_nonneg_right hb'
     (mul_nonneg (by positivity) (term6_nn ha hb.le hw hr)))
-

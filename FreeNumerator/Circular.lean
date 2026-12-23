@@ -13,9 +13,6 @@ open ZMod Real PrimeVariance
 variable {X L Q M N P D W Y K U H T : ℝ} {β : ℕ → ℂ}
   {q k d v c m n a b : ℕ} {I J : Finset ℕ} {ξ : ℝ}
 
-
-def circ (x : ℝ) := |x - round x|
-
 theorem circ_shift (x : ℝ) (i : ℤ) : circ (x+i) = circ x := by
   rw [circ,circ,round_add_intCast,Int.cast_add,add_sub_add_right_eq_sub]
 

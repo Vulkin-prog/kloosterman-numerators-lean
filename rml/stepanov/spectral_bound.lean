@@ -70,7 +70,7 @@ theorem sum_normalizedCarlitzSquaredRoot_pow
         (p : ℂ) ^ n := by
   rw [Fintype.sum_prod_type]
   simp only [normalizedCarlitzSquaredRoot, Fintype.sum_bool,
-    if_pos, Bool.false_eq_true, if_false, div_pow, ← pow_mul]
+    ite_eq_left, Bool.false_eq_true, ite_false, div_pow, ← pow_mul]
   rw [Finset.sum_div]
   apply Finset.sum_congr rfl
   intro m hm
@@ -118,7 +118,7 @@ theorem normalizedCarlitzSquaredRoot_powerSum_eventually
   have hn1 : n₁ ≤ n := (le_max_left _ _).trans hn
   have hnpos : 0 < n := (le_max_right n₁ 1).trans hn
   have hlarge := hn₁ n hn1
-  letI := Fintype.ofFinite (GaloisField p (2 * n))
+  let := Fintype.ofFinite (GaloisField p (2 * n))
   have hcurve := kloostermanCurve_defect_high_extension
     p (2 * n) hpodd c hc (by omega) hlarge
   have hpoint := pointCountError_eq_errorAggregate

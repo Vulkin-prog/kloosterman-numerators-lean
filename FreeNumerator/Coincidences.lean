@@ -12,15 +12,6 @@ namespace FreeNumerator
 namespace List4
 variable {U H L X : ℝ} {s : Finset Tr} {P D : ℤ}
 
-structure Feasible (s : Finset Tr) (U H : ℝ) (J : ℕ → ℤ) : Prop where
-  range : 1 ≤ H ∧ H ≤ U
-  prime : ∀ t ∈ s, t.v.Prime
-  large : ∀ t ∈ s, H < (t.v : ℝ)
-  small : ∀ t ∈ s, (t.v : ℝ) ≤ 64*U
-  freq : ∀ t ∈ s, (t.h : ℝ) ≤ H
-  cop : ∀ t ∈ s, ¬(t.v : ℤ) ∣ t.r
-  divides : ∀ t ∈ s, t.r ∣ J t.v ∧ J t.v ≠ 0
-
 theorem Feasible.profiles {J : ℕ → ℤ} (h : Feasible s U H J)
     (hL : Scale X L) (hj : ∀ t ∈ s, |(J t.v : ℝ)| ≤ X^256) : Profiles s U H L := by
   refine ⟨⟨h.range.1,h.range.2,hL.one⟩,h.prime,h.large,h.freq,h.cop,?_,?_⟩

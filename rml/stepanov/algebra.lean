@@ -204,7 +204,7 @@ theorem prime_dvd_choose_mul_prime_pow
   induction n generalizing j k with
   | zero => simp at hk; omega
   | succ n ih =>
-      letI : Fact p.Prime := ⟨hp⟩
+      let : Fact p.Prime := ⟨hp⟩
       have hp0 : 0 < p := hp.pos
       have hmod := @Choose.choose_modEq_choose_mod_mul_choose_div_nat
         (j * p ^ (n + 1)) k p inferInstance

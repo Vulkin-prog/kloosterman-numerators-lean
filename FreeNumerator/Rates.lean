@@ -9,10 +9,6 @@ namespace FreeNumerator
 @[expose] public section
 
 open Real
-def gain₁ (Q N U : ℝ) := √((1+N/Q)/U)
-def gain₂ (Q N U H : ℝ) := (Q/(N*U*H^3))^(1/8:ℝ)
-def gain₃ (Q N U H : ℝ) := √(Q*U/N) * Q^(-(1/16:ℝ)) * H^(-(1/8:ℝ))
-def blockRate (Q N U H : ℝ) := gain₁ Q N U + gain₂ Q N U H + gain₃ Q N U H
 
 variable {Q N U H X Y : ℝ}
 

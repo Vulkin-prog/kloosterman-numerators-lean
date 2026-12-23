@@ -11,8 +11,6 @@ namespace FreeNumerator
 open Real
 variable {ι : Type*} {S : Finset ℕ} {X A L : ℝ} {a d : ℕ} {j : ℤ}
 
-def ng (a : ℕ) (j : ℤ) := Nat.gcd a j.natAbs
-
 lemma ng_dvd (a : ℕ) (j : ℤ) : (ng a j : ℤ) ∣ j :=
   Int.natCast_dvd.mpr (Nat.gcd_dvd_right _ _)
 

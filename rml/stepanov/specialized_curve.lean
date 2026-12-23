@@ -132,7 +132,7 @@ theorem kloostermanCurve_defect_high_extension
         (kloostermanCurvePolynomial p n c)).card : ℤ) - (p ^ n : ℕ)| <
       (80 * (2 * p + 1) * (Nat.sqrt (p ^ n) + 1) + 1 : ℕ) := by
   classical
-  letI := Fintype.ofFinite (GaloisField p n)
+  let := Fintype.ofFinite (GaloisField p n)
   have hcard : Fintype.card (GaloisField p n) = p ^ n := by
     rw [← Nat.card_eq_fintype_card]
     exact GaloisField.card p n hn

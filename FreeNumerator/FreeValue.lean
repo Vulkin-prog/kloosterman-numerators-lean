@@ -10,12 +10,6 @@ namespace FreeNumerator
 
 open Real
 
-/-- Maximum for a free numerator and an arbitrary subinterval. By the real
-supremum convention an empty family has value zero. -/
-def largeMax (β : ℕ → ℂ) (N D : ℝ) (q : ℕ) :=
-  sSup {x : ℝ | ∃ b : ℕ, b < q ∧ D ≤ (denom q b:ℝ) ∧
-    ∃ I, Segment N I ∧ x = ‖Ksum β q b I‖}
-
 /-- The public supremum agrees with the finite maximizing choice used in the proof. -/
 theorem largeMax_eq (β : ℕ → ℂ) (N D : ℝ) (q : ℕ) :
     largeMax β N D q = freeMax β N D q := by

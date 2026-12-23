@@ -18,9 +18,6 @@ variable {u : Region} {z : Data} {α : ℕ → ℂ} {ξ₀ : ℕ → ℝ} {mode 
 open DirichletCharacter
 variable {t P₀ : ℝ} {χ : DC q} {ψ : DC f}
 
-
-def ell (X : ℝ) := Real.log (2*X)
-
 lemma ell_one (hx : 16 ≤ X) : 1 ≤ ell X := by
   have hh : (1:ℝ)/2 ≤ Real.log 2 := by
     have hh := log_le_sub_one_of_pos (by norm_num : (0:ℝ)<2⁻¹)
@@ -50,10 +47,8 @@ theorem ell_power (ha : 0 < A) (he : 0 < ε) :
 lemma scaled_log (X : ℝ) : logarithm X = 2^21*ell X := rfl
 
 def removal (X B : ℝ) := min ((ell X^(B+10))^2) (X^(1/64:ℝ))
-def order (B : ℝ) := 5*B+45
+
 def splitAt (X B : ℝ) := (ell X ^ order B)^2
-def accuracy (X B T : ℝ) := T / ell X ^ (3*order B)
-def moduli (B : ℝ) := 2*(B+10)+2*order B
 
 lemma removal_one (hb : 0 < B) (hx : 16 ≤ X) : 1 ≤ removal X B :=
   le_min (one_le_pow₀ (one_le_rpow (ell_one hx) (by positivity)))

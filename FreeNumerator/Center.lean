@@ -13,14 +13,6 @@ open ZMod Real PrimeVariance
 variable {X L Q M N P D W Y K U H T : ℝ} {β : ℕ → ℂ}
   {q k d v c m n a b : ℕ} {I J : Finset ℕ} {ξ : ℝ}
 
-
-def delta (q c t : ℕ) : ℂ :=
-  (if (t:ZMod q) = c then 1 else 0) - (if t.Coprime q then (q.totient:ℂ)⁻¹ else 0)
-
-def average (d : ℕ) := (ArithmeticFunction.moebius d : ℂ) / d.totient
-
-def ray (q k m : ℕ) := phase (m*((k:ℝ)/q))
-
 theorem ray_ch (hq : 0 < q) (k m : ℕ) :
     ray q k m = ch q ((k:ZMod q)*m) := by
   rw [← Nat.cast_mul,← Int.cast_natCast,ch_int hq,e,Int.cast_natCast,Nat.cast_mul]
@@ -100,9 +92,6 @@ theorem orth_mean (hq : 0 < q) (m : ℕ) :
   rw [sum_congr rfl h,orth_units hq]
   split <;> field_simp
   simp
-
-def centered (q c k n : ℕ) :=
-  recPhase q ((c:ZMod q)*k) n - if n.Coprime q then average (denom q k) else 0
 
 theorem eq_inv (hn : n.Coprime q) (m c : ℕ) :
     (c:ZMod q)*(n:ZMod q)⁻¹ = m ↔ ((m*n:ℕ):ZMod q) = c := by

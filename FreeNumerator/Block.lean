@@ -12,21 +12,7 @@ namespace FreeNumerator
 
 open List4
 
-/-- Translated frequencies and their multipliers, with integer representatives
-for the units. The outer weight is kept separate. -/
-structure Block where
-  c : ℕ → ℕ
-  k : ℕ → ℤ
-  γ : ℕ → ℕ → ℂ
-
 namespace Block
-
-def num (d : Block) (s h : ℕ) := (d.c s:ℤ)*(d.k s+h)
-
-structure Valid (d : Block) (Q H : ℝ) : Prop where
-  cop : ∀ s ∈ box Q, (d.c s).Coprime s
-  bounded : ∀ s ∈ box Q, ∀ h ∈ freqs H, ‖d.γ s h‖ ≤ 1
-  support : ∀ s ∈ box Q, ∀ h ∈ freqs H, d.γ s h ≠ 0 → (ng s (d.k s+h):ℝ) ≤ H
 
 def wave (d : Block) (s h n : ℕ) := d.γ s h * raw s (d.num s h) n
 
@@ -113,4 +99,3 @@ theorem corr_flip (d : Block) (N H : ℝ) (s u t v : ℕ) :
   simp only [corr,map_sum,map_mul,starRingEnd_self_apply]
   refine sum_congr ?_ fun n _ => mul_comm ..
   ext n; simp only [mem_filter,meet_swap (s := t) (u := v)]
-

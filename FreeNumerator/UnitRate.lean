@@ -17,9 +17,8 @@ macro "take_logs" : tactic =>
     simp (disch := positivity) only [Real.log_mul,Real.log_div,Real.log_sqrt,Real.log_rpow,
       Real.log_pow,Real.log_inv,Real.log_one,Nat.cast_ofNat]))
 
-def primary (Q N : ℝ) := Q^(-(1/80:ℝ))*(Q/N)^(1/5:ℝ)
 def unitRate (Q N : ℝ) := primary Q N + Q^(-(1/32:ℝ))
-def freeRate (Q N D : ℝ) := primary Q N + N^(-(1/34:ℝ)) + D^(-(1/2:ℝ))
+
 def firstU (Q N : ℝ) := Q^(1/10:ℝ)*(Q/N)^(-(3/5:ℝ))
 def otherU (Q N : ℝ) := Q^(1/16:ℝ)/(Q/N)
 def singleU (Q N : ℝ) := max (firstU Q N) (otherU Q N)
@@ -83,7 +82,6 @@ theorem gain1_single (hq : 1 ≤ Q) (hn : 1 ≤ N) (hT : Q/N ≤ Q^(1/16:ℝ)) :
     unfold otherU
     take_logs; linarith
 
-
 theorem gain2_single (hq : 0 < Q) (hn : 0 < N) :
     gain₂ Q N (singleU Q N) 1 ≤ unitRate Q N := by
   have h1 : 0 < firstU Q N := by unfold firstU; positivity
@@ -132,4 +130,3 @@ theorem trivial_unit (hq : 0 < Q) (hn : 0 < N)
   · refine le_add_of_nonneg_of_le (primary_pos hq hn).le ?_
     have := log_nonpos hq.le (not_le.mp he).le
     take_logs; linarith
-

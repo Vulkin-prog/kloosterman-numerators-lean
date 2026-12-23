@@ -84,8 +84,7 @@ theorem coeff_mul_quadraticL
     rw [← mul_assoc]
     rw [show (X : ℂ⟦X⟧) = X ^ 1 by simp]
     rw [show r + 2 = (r + 1) + 1 by omega]
-    simpa [coeff_mul_C] using
-      (coeff_mul_X_pow (D * C K1) 1 0)
+    simp [coeff_mul_C]
   have h2 :
       coeff (r + 2) (D * (C q * X ^ 2)) =
         coeff r D * q := by
@@ -143,8 +142,7 @@ theorem coeff_one_mul_quadraticL
         coeff 0 D * K1 := by
     rw [← mul_assoc]
     rw [show (X : ℂ⟦X⟧) = X ^ 1 by simp]
-    simpa [coeff_mul_C] using
-      (coeff_mul_X_pow (D * C K1) 1 0)
+    simp [coeff_mul_C]
   have h2 :
       coeff 1 (D * (C q * X ^ 2)) = 0 := by
     rw [← mul_assoc]
@@ -244,7 +242,7 @@ theorem exists_spectral_roots_of_generating_identity
     intro r
     induction r using Nat.twoStepInduction with
     | zero =>
-        simpa [hsum]
+        simp [hsum]
     | one =>
         rw [hK2]
         have hsquare :

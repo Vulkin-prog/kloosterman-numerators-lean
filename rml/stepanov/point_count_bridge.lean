@@ -33,7 +33,7 @@ theorem scalarTraceSum_zero
     extensionKloostermanScalarSum p n c 0 =
       ((p ^ n - 1 : ℕ) : ℂ) := by
   classical
-  letI := Fintype.ofFinite (GaloisField p n)
+  let := Fintype.ofFinite (GaloisField p n)
   unfold extensionKloostermanScalarSum
   simp
   rw [Fintype.card_units]
@@ -69,8 +69,8 @@ theorem pointCountError_eq_errorAggregate
         (p ^ n : ℕ) =
       errorAggregate p n c := by
   classical
-  letI : NeZero n := ⟨hn⟩
-  letI := Fintype.ofFinite (GaloisField p n)
+  let : NeZero n := ⟨hn⟩
+  let := Fintype.ofFinite (GaloisField p n)
   have hcurve :=
     card_quadraticArtinCurve_eq_scalarSums
       p n hpodd hn

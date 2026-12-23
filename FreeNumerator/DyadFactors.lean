@@ -13,7 +13,6 @@ namespace HB
 variable {X L Q M N P D W Y K U H T x z α θ δ η ε Q₀ : ℝ} {β : ℕ → ℂ}
   {q k d v c m n a b ℓ i j r : ℕ} {I J : Finset ℕ}
 
-
 theorem dyad_lower (h : M ∈ dyads Y) : 1/2 ≤ M := by
   obtain ⟨i,_,rfl⟩ := mem_image.mp h
   exact div_le_div_of_nonneg_right (one_le_pow₀ (by norm_num)) (by norm_num)
@@ -42,9 +41,6 @@ theorem dyad_eq (h : M ∈ dyads Y) (h' : N ∈ dyads Y)
   · linarith [dyad_gap h h' hl]
   · exact hl
   · linarith [dyad_gap h' h hl]
-
-def slice (M : ℝ) (f : Fn) : Fn :=
-  ⟨fun n => if n ∈ box M then f n else 0, by simp⟩
 
 lemma slice_apply (M : ℝ) (f : Fn) (n : ℕ) :
     slice M f n = if n ∈ box M then f n else 0 := rfl
@@ -76,13 +72,9 @@ theorem split_product (s : Finset ι) (f : ι → Fn) (hn : (n:ℝ) ≤ Y) :
     rw [prod_insert hi,prod_insert hi]
     exact conv_eq (fun _ h => split _ h) (fun _ h => ih h) hn
 
-def grids (ι : Type*) [Fintype ι] (Y : ℝ) : Finset (ι → ℝ) :=
-  Fintype.piFinset (fun _ => dyads Y)
-
 theorem split_all [Fintype ι] (f : ι → Fn) (hn : (n:ℝ) ≤ Y) :
     (∏ i, f i) n =
       ∑ w ∈ grids ι Y, (∏ i, slice (w i) (f i)) n := by
   rw [← split_product univ f hn]
   rw [prod_univ_sum (fun _ => dyads Y) (fun i r => slice r (f i)),_root_.sum_apply]
   rfl
-

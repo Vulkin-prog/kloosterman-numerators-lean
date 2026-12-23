@@ -152,7 +152,7 @@ theorem weilKloostermanPrime_scaling
       (if x = 0 then 0 else ZMod.stdAddChar (m * x + n * x⁻¹)) =
       (if m * x = 0 then 0
        else ZMod.stdAddChar (1 * (m * x) + (m * n) * (m * x)⁻¹))
-    rw [if_neg hx, if_neg hmx, one_mul, mul_inv_rev]
+    rw [ite_eq_right hx, ite_eq_right hmx, one_mul, mul_inv_rev]
     congr 2
     calc
       n * x⁻¹ = (n * x⁻¹) * 1 := by rw [mul_one]

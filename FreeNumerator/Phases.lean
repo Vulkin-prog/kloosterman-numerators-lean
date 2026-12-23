@@ -14,6 +14,37 @@ open PrimeVariance
 
 variable {q d m : ℕ}
 
+/-- The characters in the statement and the sampling library agree definitionally. -/
+theorem phase_agrees (x : ℝ) : phase x = PrimeVariance.phase x := rfl
+
+theorem phase_add (x y : ℝ) : phase (x + y) = phase x * phase y :=
+  PrimeVariance.phase_add x y
+
+theorem phase_ofReal (x : ℝ) : phase x = Complex.exp (↑(x * (2 * Real.pi)) * Complex.I) :=
+  PrimeVariance.phase_ofReal x
+
+@[simp] theorem phase_norm (x : ℝ) : ‖phase x‖ = 1 :=
+  PrimeVariance.phase_norm x
+
+@[simp] theorem phase_neg (x : ℝ) : phase (-x) = conj (phase x) :=
+  PrimeVariance.phase_neg x
+
+theorem phase_sub (x y : ℝ) : phase (x - y) = phase x * conj (phase y) :=
+  PrimeVariance.phase_sub x y
+
+@[simp] theorem phase_zero : phase 0 = 1 :=
+  PrimeVariance.phase_zero
+
+theorem phase_nat_mul (m : ℕ) (x : ℝ) : phase (m * x) = phase x ^ m :=
+  PrimeVariance.phase_nat_mul m x
+
+theorem phase_eq_one {x : ℝ} : phase x = 1 ↔ ∃ k : ℤ, x = k :=
+  PrimeVariance.phase_eq_one
+
+theorem phase_std {q : ℕ} [NeZero q] (a : ℤ) :
+    ZMod.stdAddChar (a : ZMod q) = phase (a / (q : ℝ)) :=
+  PrimeVariance.phase_std a
+
 def e (q : ℕ) (u : ℤ) := phase (u / (q : ℝ))
 
 @[simp] theorem norm_e (q : ℕ) (u : ℤ) : ‖e q u‖ = 1 := phase_norm _

@@ -17,9 +17,7 @@ variable {A R F B E Z η ε ω δ μ θ Q₀ : ℝ} {g f s i j : ℕ}
 open FreeNumerator.Conduct
 variable {u : Region} {z : Data} {α : ℕ → ℂ} {ξ₀ : ℕ → ℝ} {mode : Bool}
 
-
 def gain (movingCut : Bool) (R : ℝ) := if movingCut then boundaryGain R else R
-def saving (movingCut : Bool) (ω : ℝ) := if movingCut then 40*ω/47 else ω
 
 lemma gain_range (mode : Bool) (hr : 1 ≤ R) : 1 ≤ gain mode R ∧ gain mode R ≤ R := by
   cases mode

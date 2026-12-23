@@ -18,17 +18,6 @@ open DirichletCharacter FreeNumerator.Tree
 variable {ι κ : Type*} {α : ℕ → ℂ} {χ ψ : DC q}
 variable {z : Data} {b : Layer ι} {V : ℕ → Finset ℕ} {S : Finset ℕ}
 
-
-/-- The sum C_q(F) with all low conductors subtracted. -/
-def Csum (z : Data) (u : Region) (F : ℝ) (q : ℕ) :=
-  domain z.β (u.I q) (u.J q) (u.h q)
-    (fun m n => z.α q m * chiDelta F q (z.c q) (m*n))
-
-/-- The additive tail, with no Ramanujan subtraction. -/
-def Hsum (z : Data) (u : Region) (D : ℝ) (q : ℕ) :=
-  domain z.β (u.I q) (u.J q) (u.h q)
-    (fun m n => z.α q m * upper D q (z.c q) m n)
-
 theorem domain_sub (z : Data) (u : Region) (F D : ℝ) (q : ℕ) :
     Csum z u F q - Hsum z u D q =
       domain z.β (u.I q) (u.J q) (u.h q) (errorKernel q (z.c q) F D (z.α q)) := by
@@ -59,7 +48,6 @@ theorem Range.compare (h : Range X M N Q W) (p : Logs X Z) (r : Cuts M N W F K D
     _ = _ := by unfold price; ring
 
 def weight (M Q : ℝ) := max 1 (Q/M)
-def logarithm (X : ℝ) := 2^21 * Real.log (2*X)
 
 lemma logarithm_logs (hx : 1 ≤ X) : Logs X (logarithm X) := by
   have h : (1:ℝ)/2 ≤ Real.log 2 := by

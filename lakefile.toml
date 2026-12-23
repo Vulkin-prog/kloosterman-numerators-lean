@@ -1,6 +1,6 @@
 name = "KloostermanNumerators"
 version = "0.1.0"
-defaultTargets = ["FreeNumerator"]
+defaultTargets = ["NumeratorsSolution"]
 
 [[require]]
 name = "mathlib"
@@ -21,3 +21,11 @@ name = "rml"
 
 [[lean_lib]]
 name = "PaperP1"
+
+[[lean_lib]]
+name = "NumeratorsChallenge"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "NumeratorsSolution"
+leanOptions = { autoImplicit = false }

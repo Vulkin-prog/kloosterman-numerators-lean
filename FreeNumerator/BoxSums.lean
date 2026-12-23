@@ -14,18 +14,12 @@ namespace HB
 variable {X L Q M N P D W Y K U H T x z α θ δ η ε Q₀ : ℝ} {β : ℕ → ℂ}
   {q k d v c m n a b ℓ i j r : ℕ} {I J : Finset ℕ}
 
-
 variable {y : ℝ} {w : Pattern j} {s : Slot j} {t : Bool}
-
-def window (x y : ℝ) := (box x).filter (fun ℓ : ℕ => (ℓ:ℝ) ≤ y)
 
 lemma mem_window (hx : 0 ≤ x) (hy : y ≤ 2*x) :
     ℓ ∈ window x y ↔ x < (ℓ:ℝ) ∧ (ℓ:ℝ) ≤ y := by
   rw [window,mem_filter,mem_box hx]
   exact ⟨fun h => ⟨h.1.1,h.2⟩,fun h => ⟨⟨h.1,h.2.trans hy⟩,h.2⟩⟩
-
-def discrepancy (x y : ℝ) (q c : ℕ) (f : ℕ → ℝ) :=
-  ∑ ℓ ∈ window x y, (f ℓ:ℂ)*delta q c ℓ
 
 def localSum (x y M N : ℝ) (q c : ℕ) (b : Bool) (g : Fn) :=
   ∑ n ∈ box N, ∑ m ∈ box M, if m*n ∈ window x y then

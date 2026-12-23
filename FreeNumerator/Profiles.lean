@@ -31,8 +31,6 @@ lemma choice_mem {t : Tr} {p : ℕ} (ht : t ∈ s) (hv : t.v = p) : t.r ∈ choi
 lemma tr_ext {t u : Tr} (ev : t.v = u.v) (er : t.r = u.r) (eh : t.h = u.h) : t = u := by
   cases t; cases u; congr
 
-def freqs (H : ℝ) := Finset.range (⌊H⌋₊+1)
-
 lemma mem_freq {n : ℕ} (hh : 0 ≤ H) : n ∈ freqs H ↔ (n : ℝ) ≤ H := by
   rw [freqs,mem_range,Nat.lt_succ_iff,Nat.le_floor_iff hh]
 

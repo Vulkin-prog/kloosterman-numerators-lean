@@ -14,16 +14,6 @@ namespace HB
 variable {X L Q M N P D W Y K U H T x z α θ δ η ε Q₀ : ℝ} {β : ℕ → ℂ}
   {q k d v c m n a b ℓ i j r : ℕ} {I J : Finset ℕ}
 
-
-/-- The factor 40/47 converts the saving on rectangles to a saving
-under a product cutoff. The last two constraints already allow for
-a switch to counting at μ = θ + γ. -/
-def analyticRate (α θ : ℝ) :=
-  min (min ((16+38*α-69*θ)/94) (40*(76*α-37)/(47*78)))
-    (min ((16-31*θ)/110) (20*(1-θ)/819))
-
-def rate (α θ : ℝ) := max (α-θ) (analyticRate α θ)
-
 variable {γ μ τ : ℝ}
 
 theorem rate_pos (ha : 37/76 < α) (ht : θ < endpoint α) : 0 < rate α θ := by

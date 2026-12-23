@@ -18,8 +18,6 @@ variable {u : Region} {z : Data} {α : ℕ → ℂ} {ξ₀ : ℕ → ℝ} {mode 
 open DirichletCharacter
 variable {t P₀ : ℝ} {χ : DC q} {ψ : DC f}
 
-
-
 open MeasureTheory AddCircle
 
 lemma good_grid (hq : 0 < q) {G : Torus → ℝ} (hc : Continuous G) :
@@ -45,9 +43,6 @@ lemma good_grid (hq : 0 < q) {G : Torus → ℝ} (hc : Continuous G) :
   refine ⟨t,(div_le_iff₀ (by positivity)).mpr ?_⟩
   rw [mul_comm,← he]
   simpa only [L,H,QuotientAddGroup.mk_add] using hm
-
-def density (M : ℝ) (α : ℕ → ℂ) (x : Torus) :=
-  ∑ n ∈ box M, α n * conj (character n x)
 
 theorem density_continuous (M : ℝ) (α : ℕ → ℂ) : Continuous (density M α) := by
   refine continuous_finsetSum _ fun n _ => continuous_const.mul ?_
@@ -90,4 +85,3 @@ theorem fourier_l1 (M : ℝ) (α : ℕ → ℂ) :
     (fun k => t+(k:ℝ)/q) ?_ (fun _ hm => interpolate (Nat.lt_succ_self _) t α hm)
   simp only [norm_div,Complex.norm_natCast,← sum_div]
   exact ht
-

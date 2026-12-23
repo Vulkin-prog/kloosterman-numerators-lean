@@ -26,9 +26,6 @@ theorem orthogonal_sum {ι κ : Type*} [DecidableEq κ] {s : Finset ι} {t : Fin
   rw [sum_fiberwise_of_maps_to hg,sum_filter,sum_product]
   simp only [sum_filter]
 
-def poly (S : Finset Tr) (f : Tr → ℂ) (x : ℝ) :=
-  ∑ t ∈ S, f t * phase (t.r * x)
-
 def pitch (p : Tr × Tr) := p.1.r + p.2.r
 def fourier2 (S : Finset Tr) (f : Tr → ℂ) (j : ℤ) :=
   ∑ p ∈ S ×ˢ S with pitch p = j, f p.1 * f p.2

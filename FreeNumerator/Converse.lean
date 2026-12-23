@@ -18,8 +18,6 @@ variable {u : Region} {z : Data} {α : ℕ → ℂ} {ξ₀ : ℕ → ℝ} {mode 
 open DirichletCharacter
 variable {t P₀ : ℝ} {χ : DC q} {ψ : DC f}
 
-
-
 variable {C ρ : ℝ}
 
 lemma probe_log (hx : 16 ≤ X) (hq : (q:ℝ) ≤ ell X^C) :
@@ -77,7 +75,6 @@ lemma crude_twist (hn : 0 ≤ N) (hi : Segment N I) (hb : l2 (box N) β ≤ √N
     rw [norm_mul]
     exact mul_le_of_le_one_right (norm_nonneg _) (χ.norm_le_one _)
 
-
 /-- Only the rational tests are needed for necessity. The bound also
 covers all small values of X, before whole periods become available. -/
 theorem to_SW (hrho : 0 < ρ) (ha : 0 < A) (hc : 0 < C) (ht : 1 ≤ T) :
@@ -97,28 +94,7 @@ theorem to_SW (hrho : 0 < ρ) (ha : 0 < A) (hc : 0 < C) (ht : 1 ≤ T) :
     exact (crude_twist hn hi hb χ).trans (mul_le_mul_of_nonneg_right
       (hh'.trans (div_le_div_of_nonneg_right (le_max_right ..) (by positivity))) hn)
 
-structure Sample where
-  M : ℝ
-  N : ℝ
-  Q₀ : ℝ
-  β : ℕ → ℂ
-
 variable {ι : Type*}
-
-def UniformSW (w : ι → Sample) :=
-  ∀ A C : ℝ, 0 < A → 0 < C → ∃ D : ℝ, 1 ≤ D ∧
-    ∀ i, SW (w i).N (ell ((w i).M*(w i).N)^C)
-      (D/ell ((w i).M*(w i).N)^A) (w i).β
-
-def UniformPure (w : ι → Sample) :=
-  ∀ A : ℝ, 0 < A → ∃ D : ℝ, 1 ≤ D ∧
-    ∀ i, PureBound (w i).M (w i).N (w i).Q₀ (w i).β
-      (D*((w i).M*(w i).N)/ell ((w i).M*(w i).N)^A)
-
-def UniformProbes (w : ι → Sample) :=
-  ∀ A : ℝ, 0 < A → ∃ D : ℝ, 1 ≤ D ∧
-    ∀ i, Probes (w i).M (w i).N (w i).Q₀ (w i).β
-      (D*((w i).M*(w i).N)/ell ((w i).M*(w i).N)^A)
 
 /-- Corollary 12.2, with a second equivalent statement requiring only
 one class and a finite list of rational frequencies at each modulus. -/
@@ -141,4 +117,3 @@ theorem cor_12_2 {w : ι → Sample} (he : 0 < ε) (hr : 0 < ρ)
     obtain ⟨D,hd,hd'⟩ := to_SW hr ha hc ht
     exact ⟨D,hd,fun i => hd' (h i).1 he.le (h i).2.1 (h i).2.2 (ht' i)⟩
   exact ⟨⟨a,c ∘ b⟩,⟨b ∘ a,c⟩⟩
-

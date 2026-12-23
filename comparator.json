@@ -1,0 +1,40 @@
+{
+  "challenge_module": "NumeratorsChallenge",
+  "solution_module": "NumeratorsSolution",
+  "theorem_names": [
+    "FreeNumerator.Paper.balanced",
+    "FreeNumerator.Paper.modulus_three",
+    "FreeNumerator.Paper.unique_fraction",
+    "FreeNumerator.Paper.no_fraction",
+    "FreeNumerator.Paper.local_index",
+    "FreeNumerator.Paper.local_term",
+    "FreeNumerator.Paper.zero_twist",
+    "FreeNumerator.Paper.prime_moduli",
+    "FreeNumerator.Paper.triangle",
+    "FreeNumerator.Paper.cumulative_bound",
+    "FreeNumerator.Paper.long_interval",
+    "FreeNumerator.Paper.free_numerator",
+    "FreeNumerator.Paper.denominator_loss",
+    "FreeNumerator.Paper.frequency_blocks",
+    "FreeNumerator.Paper.remove_roots",
+    "FreeNumerator.Paper.count_lists",
+    "FreeNumerator.Paper.complete_sum",
+    "FreeNumerator.Paper.fourth_moment",
+    "FreeNumerator.Paper.transfer",
+    "FreeNumerator.Paper.balanced_cost",
+    "FreeNumerator.Paper.remaining_frequencies",
+    "FreeNumerator.Paper.fourier_inversion",
+    "FreeNumerator.Paper.fourier_weights",
+    "FreeNumerator.Paper.restoration",
+    "FreeNumerator.Paper.conductor_loss",
+    "FreeNumerator.Paper.converse",
+    "FreeNumerator.Paper.prime_identity",
+    "FreeNumerator.Paper.free_factor_rate",
+    "FreeNumerator.Paper.long_free_factors"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

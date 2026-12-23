@@ -18,18 +18,6 @@ variable {i j u l e p t : ℕ} {ι κ : Type*} {F : Type*} [AddCommMonoid F]
 open FreeNumerator.Tree
 variable {h : ℕ → ℝ} {hs : ℕ → ℕ → ℝ} {g : ℕ → ℕ → ℂ}
 
-
-def Steady (h : ℕ → ℝ) :=
-  MonotoneOn h (Set.Ioi 0) ∨ AntitoneOn h (Set.Ioi 0)
-
-def front (J : Finset ℕ) (u : ℝ) := J.filter fun m : ℕ => (m:ℝ) ≤ u
-
-def domain (β : ℕ → ℂ) (I J : Finset ℕ) (h : ℕ → ℝ) (g : ℕ → ℕ → ℂ) :=
-  ∑ n ∈ I, β n * ∑ m ∈ front J (h n), g m n
-
-def product (β : ℕ → ℂ) (I J : Finset ℕ) (y : ℝ) (g : ℕ → ℕ → ℂ) :=
-  ∑ n ∈ I, β n * ∑ m ∈ J.filter (fun m : ℕ => (m:ℝ)*n ≤ y), g m n
-
 theorem steady_constant (u : ℝ) : Steady (fun _ => u) := Or.inl (fun _ _ _ _ _ => le_rfl)
 
 theorem steady_product {y : ℝ} (hy : 0 ≤ y) : Steady (fun n => y/n) := by

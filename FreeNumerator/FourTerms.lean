@@ -41,12 +41,9 @@ lemma fourth_eq {f g : Tr → ℂ} (h : ∀ t ∈ parts w, f t = g t) :
   rw [fourth,fourth,h1,h2,h3,h4]
 
 def J (k : ℤ) (w : List4) := k * F w + G w
-def num (k : ℤ) (t : Tr) := t.r * (k + (t.h:ℤ))
 
 lemma form_num (k : ℤ) (w : List4) : form (num k) w = J k w := by
   rw [show num k = val k 1 by funext t; simp [num,val],form_eq,one_mul]; rfl
-
-def partsum (a : ℕ) (g : Tr → ℤ) (t : Tr) : ZMod a := (g t : ZMod a) * (t.v : ZMod a)⁻¹
 
 set_option maxHeartbeats 600000 in
 lemma clear (g : Tr → ℤ) (hv : (V w).Coprime a) :
@@ -67,9 +64,6 @@ lemma clear (g : Tr → ℤ) (hv : (V w).Coprime a) :
     ((w.1.1.v:ZMod a)*w.2.1.v*w.2.2.v) * he (t := w.1.2) h2 -
     ((w.1.1.v:ZMod a)*w.1.2.v*w.2.2.v) * he (t := w.2.1) h3 -
     ((w.1.1.v:ZMod a)*w.1.2.v*w.2.1.v) * he (t := w.2.2) h4
-
-def tone (a : ℕ) (k : ℤ) (c : ZMod a) (b : ℕ) (t : Tr) :=
-  ch a (c * partsum a (num k) t * (b:ZMod a)⁻¹)
 
 /-- Identity (5.4) in the coefficient convention of the paper. -/
 theorem four_tones (hv : (V w).Coprime a) (k : ℤ) (c : ZMod a) (b : ℕ) :

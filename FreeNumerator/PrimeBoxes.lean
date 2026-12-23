@@ -13,42 +13,8 @@ namespace HB
 variable {X L Q M N P D W Y K U H T x z α θ δ η ε Q₀ : ℝ} {β : ℕ → ℂ}
   {q k d v c m n a b ℓ i j r : ℕ} {I J : Finset ℕ}
 
-
-/-- Index the factors by disjoint types, keeping both sorts of
-free factor separate even when their dyadic intervals coincide. -/
-abbrev Slot (j : ℕ) := (Fin (j+1) ⊕ Fin j) ⊕ Unit
-abbrev Pattern (j : ℕ) := Slot j → ℝ
-abbrev Selection := (j : ℕ) → Finset (Pattern j)
-
-def kind : Slot j → Option Bool
-  | .inl (.inl _) => none
-  | .inl (.inr _) => some false
-  | .inr _ => some true
-
-def free (b : Bool) : Fn := if b then logWeight else ones
-
-def weight (z : ℝ) (s : Slot j) : Fn :=
-  match kind s with
-  | none => muSmall z
-  | some b => free b
-
-def factor (z : ℝ) (w : Pattern j) (s : Slot j) : Fn := slice (w s) (weight z s)
-def piece (z : ℝ) (w : Pattern j) : Fn := ∏ s : Slot j, factor z w s
 def rest (z : ℝ) (w : Pattern j) (r : Slot j) : Fn :=
   ∏ s ∈ univ.erase r, factor z w s
-
-def long (x α : ℝ) (w : Pattern j) :=
-  ∃ (r : Slot j) (b : Bool), kind r = some b ∧ x^α ≤ w r
-
-def boxes (x : ℝ) : Selection := fun j => grids (Slot j) (2*x)
-
-/-- Subcollections are arbitrary. A chosen box contributes once,
-regardless of the number of eligible free factors in the box. -/
-def Allowed (x α : ℝ) (k : ℕ) (S : Selection) :=
-  ∀ j ∈ range k, S j ⊆ boxes x j ∧ ∀ w ∈ S j, long x α w
-
-def sequence (x : ℝ) (k : ℕ) (S : Selection) (n : ℕ) : ℝ :=
-  ∑ j ∈ range k, sign k j * ∑ w ∈ S j, piece (truncation x k) w n
 
 theorem slot_count (j : ℕ) : Fintype.card (Slot j) = 2*(j+1) := by
   simp only [Slot,Fintype.card_sum,Fintype.card_fin,Fintype.card_unit]; omega

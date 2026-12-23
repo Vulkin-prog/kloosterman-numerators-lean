@@ -15,25 +15,6 @@ open Bands List4
 variable {r : ℕ × Bool} {z : ℕ → Trial} {w : Trial} {V : ℝ} {S : Finset ℕ}
 variable {A R F B E Z η ε ω δ μ θ Q₀ : ℝ}
 
-
-def mu0 (M N : ℝ) := log M / log (M*N)
-def theta0 (M N Q : ℝ) := log Q / log (M*N)
-def endpoint (μ : ℝ) := (16+38*μ)/69
-def margin (μ θ : ℝ) :=
-  min (min ((16+38*μ-69*θ)/80) ((16*(1-μ)-15*θ)/80))
-    (min ((76*μ-37)/78) ((1-μ)/34))
-def omega0 (M N Q : ℝ) := margin (mu0 M N) (theta0 M N Q)
-
-/-- The cumulative range, with all constants uniform in the lengths and the level. -/
-structure Distribution (M N Q ε : ℝ) : Prop where
-  m : 1 ≤ M
-  n : 1 ≤ N
-  q : 1 ≤ Q
-  x : 16 ≤ M*N
-  lo : 37/76+ε ≤ mu0 M N
-  hi : mu0 M N ≤ 16/31
-  level : Q ≤ (M*N)^(endpoint (mu0 M N)-ε)
-
 lemma theta_le (hx : 1 < M*N) (hq : 0 < Q) (ht : Q ≤ (M*N)^θ) :
     theta0 M N Q ≤ θ := by
   rw [theta0,div_le_iff₀ (log_pos hx),← log_rpow (zero_lt_one.trans hx)]

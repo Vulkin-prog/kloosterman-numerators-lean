@@ -46,7 +46,7 @@ theorem artin_trace_zero (p n : ℕ) [Fact p.Prime] (hn : n ≠ 0)
     congr 1
     simp [pow_succ, mul_comm]
   have hxp : x ^ p ^ n = x := by
-    haveI := Fintype.ofFinite (GaloisField p n)
+    have := Fintype.ofFinite (GaloisField p n)
     have hc : Fintype.card (GaloisField p n) = p ^ n := by
       rw [← Nat.card_eq_fintype_card]
       exact GaloisField.card p n hn
@@ -146,7 +146,7 @@ theorem card_artinSchreierFiber_of_trace_eq_zero
     (hb : Algebra.trace (ZMod p) (GaloisField p n) b = 0) :
     Nat.card (ArtinSchreierFiber p n b) = p := by
   classical
-  letI := Fintype.ofFinite (GaloisField p n)
+  let := Fintype.ofFinite (GaloisField p n)
   rw [Nat.card_eq_fintype_card]
   have hmem : b ∈ (Algebra.trace (ZMod p) (GaloisField p n)).ker := by
     exact (LinearMap.mem_ker).mpr hb

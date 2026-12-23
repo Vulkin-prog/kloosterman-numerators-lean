@@ -15,24 +15,14 @@ variable {X L Q M N P D W Y K U H T : ℝ} {β : ℕ → ℂ}
   {q k d v c m n a b : ℕ} {I J : Finset ℕ} {ξ : ℝ}
 variable {A R F B E Z η ε ω δ μ θ Q₀ : ℝ} {g f s i j : ℕ}
 
-
 open MeasureTheory
 open scoped ENNReal
-
-abbrev Torus := AddCircle (1:ℝ)
-abbrev Charge := VectorMeasure Torus ℂ
-def character (m : ℕ) (x : Torus) := AddCircle.fourier (m:ℤ) x
 
 theorem character_coe (m : ℕ) (x : ℝ) :
     character m (x:Torus) = phase (m*x) := by
   rw [character,AddCircle.fourier_coe_apply,phase]
   push_cast
   ring_nf
-
-/-- A complex measure on the circle, with its actual total variation. -/
-def FourierNorm (M A : ℝ) (α : ℕ → ℂ) :=
-  ∃ ν : Charge, IsFiniteMeasure ν.variation ∧ ν.variation.real Set.univ ≤ A ∧
-    ∀ m ∈ box M, α m = ν.integral (character m) (ContinuousLinearMap.mul ℝ ℂ)
 
 /-- The only consequence of the representation that the application uses. -/
 def FourierTest (M A : ℝ) (α : ℕ → ℂ) :=

@@ -38,19 +38,18 @@ lemma minpoly_zero_class_eq_X
     (0 : ConjRootClass (Fp p) (Ext p n)).minpoly =
       (X : Polynomial (Fp p)) := by
   change minpoly (Fp p) (0 : Ext p n) = X
-  simpa using
-    (minpoly.eq_X_sub_C (Ext p n) (0 : Fp p))
+  simp
 
 theorem classGhost_eq_irredGhost
     (p n : ℕ) [Fact p.Prime] [NeZero n] (t : Fp p) :
     classGhost p n t = irredGhost p n t := by
   classical
-  letI : Finite (ConjRootClass (Fp p) (Ext p n)) := by
+  let : Finite (ConjRootClass (Fp p) (Ext p n)) := by
     unfold ConjRootClass
     infer_instance
-  letI := Fintype.ofFinite (ConjRootClass (Fp p) (Ext p n))
+  let := Fintype.ofFinite (ConjRootClass (Fp p) (Ext p n))
   let e := classRelevantEquiv p n
-  letI : Fintype (RelevantIrred p n) :=
+  let : Fintype (RelevantIrred p n) :=
     Fintype.ofEquiv
       (ConjRootClass (Fp p) (Ext p n)) e
   unfold classGhost irredGhost
@@ -75,10 +74,10 @@ theorem classGhost_eq_irredGhost
           (n / c.minpoly.natDegree)
   by_cases hc : c = 0
   · subst c
-    rw [if_pos rfl, minpoly_zero_class_eq_X p n]
+    rw [ite_eq_left rfl, minpoly_zero_class_eq_X p n]
     simp [RML.ExpSum.Dickson.etaPoly]
     rw [zero_pow (NeZero.ne n)]
-  · rw [if_neg hc]
+  · rw [ite_eq_right hc]
 
 theorem Kext_eq_irredGhost
     (p n : ℕ) [Fact p.Prime] [NeZero n] (t : Fp p) :

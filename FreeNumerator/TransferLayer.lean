@@ -17,17 +17,6 @@ variable {A R F B E Z η ε ω δ μ θ Q₀ : ℝ} {g f s i j : ℕ}
 open DirichletCharacter FreeNumerator.Tree
 variable {ι κ : Type*} {α : ℕ → ℂ} {χ ψ : DC q}
 
-
-structure Data where
-  α : ℕ → ℕ → ℂ
-  β : ℕ → ℂ
-  c : ℕ → ℕ
-
-structure Data.Ok (z : Data) (M N Q : ℝ) : Prop where
-  cop : ∀ q ∈ box Q, (z.c q).Coprime q
-  first : l2 (box N) z.β ≤ √N
-  second : ∀ q ∈ box Q, l2 (box M) (z.α q) ≤ √M
-
 /-- The two families of projections at one depth are separately disjoint. -/
 structure Layer (ι : Type*) where
   ids : Finset ι

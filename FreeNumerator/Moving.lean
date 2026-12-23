@@ -19,7 +19,6 @@ variable {i j u l e p t : ℕ} {ι κ : Type*} {F : Type*} [AddCommMonoid F]
 open FreeNumerator.Tree
 variable {h : ℕ → ℝ} {hs : ℕ → ℕ → ℝ} {g : ℕ → ℕ → ℂ}
 
-
 open Mesh
 
 theorem Room.moving_rms (hr : Room M N Q R) (hx : 16 ≤ M*N)
@@ -58,22 +57,6 @@ theorem Room.moving_rms (hr : Room M N Q R) (hx : 16 ≤ M*N)
     nlinarith [mul_le_mul_of_nonneg_right hh (sq_nonneg L)]
   exact le_trans (le_of_eq (by ring : A+L^2*A+(A+A) = (1+L^2+(1+1))*A))
     ((mul_le_mul_of_nonneg_right hv' ha).trans_eq (by unfold A outlay; ring))
-
-def movingMax (M N : ℝ) (β : ℕ → ℂ) :=
-  envelope (fun q (u : Trial × (ℕ → ℝ)) => u.1.Ok M N q ∧ Steady u.2)
-    fun q u => domain β u.1.I u.1.J u.2 (residual M (cutoff (M*N)) u.1.ξ q u.1.c)
-
-def productMax (M N : ℝ) (β : ℕ → ℂ) :=
-  envelope (fun q (u : Trial × ℝ) => u.1.Ok M N q ∧ 0 ≤ u.2)
-    fun q u => product β u.1.I u.1.J u.2 (residual M (cutoff (M*N)) u.1.ξ q u.1.c)
-
-def balancedMax (M N : ℝ) (β : ℕ → ℂ) :=
-  envelope (fun q (w : Trial) => w.Ok M N q)
-    fun q w => rectangle β w.I w.J (fun m n => delta q w.c (m*n))
-
-def balancedProductMax (M N : ℝ) (β : ℕ → ℂ) :=
-  envelope (fun q (u : Trial × ℝ) => u.1.Ok M N q ∧ 0 ≤ u.2)
-    fun q u => product β u.1.I u.1.J u.2 (fun m n => delta q u.1.c (m*n))
 
 theorem Room.moving_max (hr : Room M N Q R) (hx : 16 ≤ M*N)
     (hL : Scale (((M*N)^2)^80) L) (hb : l2 (box N) β ≤ √N) :

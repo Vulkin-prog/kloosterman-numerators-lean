@@ -321,8 +321,8 @@ lemma crt_local_right_isUnit
 theorem kloostermanUnitSum_prod_primes_le
     (hWeil : PrimeNondegenerateWeil) :
     ∀ (s : Finset ℕ) (Q : ℕ)
-      (hQ : Q = ∏ p ∈ s, p) (hQ0 : Q ≠ 0)
-      (hsprime : ∀ p ∈ s, p.Prime)
+      (_hQ : Q = ∏ p ∈ s, p) (hQ0 : Q ≠ 0)
+      (_hsprime : ∀ p ∈ s, p.Prime)
       (a b : ZMod Q), IsUnit a →
         ‖@kloostermanUnitSum Q ⟨hQ0⟩ a b‖ ≤
           (2 : ℝ) ^ s.card * Real.sqrt Q := by
@@ -334,7 +334,7 @@ theorem kloostermanUnitSum_prod_primes_le
       subst Q
       simp only [Finset.prod_empty, Finset.card_empty, pow_zero,
         Nat.cast_one, Real.sqrt_one, one_mul] at a b ha ⊢
-      simpa [kloostermanUnitSum, Subsingleton.elim a 0,
+      simp [kloostermanUnitSum, Subsingleton.elim a 0,
         Subsingleton.elim b 0]
   | @insert p s hpnot ih =>
       intro Q hQ hQ0 hsprime a b ha
@@ -352,9 +352,9 @@ theorem kloostermanUnitSum_prod_primes_le
           _ = p * M := by simp [M, hpnot]
       clear hQ
       subst Q
-      letI : NeZero M := ⟨hM0⟩
-      letI : Fact p.Prime := ⟨hpP⟩
-      letI : NeZero (p * M) := ⟨mul_ne_zero hpP.ne_zero hM0⟩
+      let : NeZero M := ⟨hM0⟩
+      let : Fact p.Prime := ⟨hpP⟩
+      let : NeZero (p * M) := ⟨mul_ne_zero hpP.ne_zero hM0⟩
       have hcop : p.Coprime M := by
         apply hpP.coprime_iff_not_dvd.mpr
         intro hpd
@@ -470,7 +470,7 @@ theorem kloostermanUnitSum_reduced_le
         (reducedNumerator A q : ZMod (reducedModulus A q)) b‖ ≤
       (2 : ℝ) ^ (reducedModulus A q).primeFactors.card *
         Real.sqrt (reducedModulus A q) := by
-  letI : NeZero (reducedModulus A q) :=
+  let : NeZero (reducedModulus A q) :=
     ⟨Nat.ne_of_gt (reducedModulus_pos hq)⟩
   exact kloostermanUnitSum_squarefree_unit_le hWeil
     (reducedModulus_squarefree hsq)
@@ -925,7 +925,7 @@ theorem frequencyReciprocalMass_le_two_harmonic
     intro i
     by_cases h0 : i.val = 0
     · simp [h0]
-    · simp only [h0, if_false]
+    · simp only [h0, ite_false]
       have hiv : 0 < i.val := Nat.pos_of_ne_zero h0
       have hic : 0 < N - i.val := Nat.sub_pos_of_lt i.isLt
       by_cases hle : i.val ≤ N - i.val
@@ -1095,7 +1095,7 @@ theorem centeredIntervalSum_norm_le_of_dft_bound
             by_cases hh : h = 0
             · subst h
               simp [hzero]
-            · rw [if_neg hh, norm_mul]
+            · rw [ite_eq_right hh, norm_mul]
               exact mul_le_mul
                 (hB h hh)
                 (intervalCharacterKernel_norm_le hh x L)
@@ -1157,7 +1157,7 @@ theorem centeredReducedIntervalSum_le
       ((2 : ℝ) ^ (reducedModulus A q).primeFactors.card *
           Real.sqrt (reducedModulus A q)) *
         (1 + Real.log (reducedModulus A q)) := by
-  letI : NeZero (reducedModulus A q) :=
+  let : NeZero (reducedModulus A q) :=
     ⟨Nat.ne_of_gt (reducedModulus_pos hq)⟩
   apply centeredIntervalSum_norm_le_of_dft_bound
     (a := (reducedNumerator A q : ZMod (reducedModulus A q)))
@@ -1299,7 +1299,7 @@ theorem weightedCenteredReducedIntervalSum_le
         (((2 : ℝ) ^ (reducedModulus A q).primeFactors.card *
             Real.sqrt (reducedModulus A q)) *
           (1 + Real.log (reducedModulus A q))) / Y := by
-  letI : NeZero (reducedModulus A q) :=
+  let : NeZero (reducedModulus A q) :=
     ⟨Nat.ne_of_gt (reducedModulus_pos hq)⟩
   unfold weightedCenteredIntervalSum
   apply partialSummation_reciprocal_weight_le

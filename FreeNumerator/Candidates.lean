@@ -10,15 +10,6 @@ namespace FreeNumerator
 
 open List4
 
-structure Window (S : Finset Tr) (U H R : ℝ) : Prop where
-  range : 1 ≤ H ∧ H ≤ U ∧ 1 ≤ R
-  prime : ∀ t ∈ S, t.v.Prime
-  large : ∀ t ∈ S, H < (t.v : ℝ)
-  small : ∀ t ∈ S, (t.v : ℝ) ≤ 64*U
-  freq : ∀ t ∈ S, (t.h : ℝ) ≤ H
-  rad : ∀ t ∈ S, |(t.r : ℝ)| ≤ R
-  nz : ∀ t ∈ S, t.r ≠ 0
-
 def band (R : ℝ) : Finset ℤ := Icc (-⌊R⌋₊ : ℤ) ⌊R⌋₊
 
 lemma band_iff {R : ℝ} (hR : 0 ≤ R) {r : ℤ} : r ∈ band R ↔ |(r : ℝ)| ≤ R := by

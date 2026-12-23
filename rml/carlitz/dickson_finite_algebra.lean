@@ -39,7 +39,7 @@ noncomputable def baseKloosterman
 It is only used on monic polynomials; the zero-constant case is extended by zero. -/
 noncomputable def etaPoly
     (p : ℕ) [Fact p.Prime] (t : Fp p) (f : FpPoly p) : ℂ :=
-  if h0 : f.coeff 0 = 0 then 0
+  if _h0 : f.coeff 0 = 0 then 0
   else ZMod.stdAddChar
     (-f.nextCoeff - t * (f.coeff 1 / f.coeff 0))
 
@@ -54,7 +54,7 @@ lemma etaPoly_one
     norm_num
   have hn : (1 : FpPoly p).nextCoeff = 0 := by
     simp [Polynomial.nextCoeff]
-  rw [etaPoly, dif_neg (by simpa [h0])]
+  rw [etaPoly, dite_eq_right (by simp [h0])]
   rw [hn, h1, h0]
   simp
 
@@ -73,9 +73,9 @@ lemma etaPoly_mul_of_monic
     · have hfg0 : (f * g).coeff 0 ≠ 0 := by
         rw [mul_coeff_zero]
         exact mul_ne_zero hf0 hg0
-      rw [etaPoly, dif_neg hfg0,
-        etaPoly, dif_neg hf0,
-        etaPoly, dif_neg hg0]
+      rw [etaPoly, dite_eq_right hfg0,
+        etaPoly, dite_eq_right hf0,
+        etaPoly, dite_eq_right hg0]
       have harg :
           -(f * g).nextCoeff -
               t * ((f * g).coeff 1 / (f * g).coeff 0) =
@@ -118,11 +118,9 @@ theorem A_one_eq_K
     if e a = 0 then 0 else ZMod.stdAddChar (e a + t * (e a)⁻¹)
   simp only [pow_one, pow_zero, mul_one]
   change etaPoly p t (X + C (a 0)) =
-    if e a = 0 then 0 else ZMod.stdAddChar (e a + t * (e a)⁻¹)
-  change etaPoly p t (X + C (a 0)) =
     if -a 0 = 0 then 0 else ZMod.stdAddChar (-a 0 + t * (-a 0)⁻¹)
   by_cases ha : a 0 = 0
-  · simp [etaPoly, ha, Polynomial.nextCoeff]
+  · simp [etaPoly, ha]
   · have hna : -a 0 ≠ 0 := neg_ne_zero.mpr ha
     simp [etaPoly, ha, hna, Polynomial.nextCoeff]
     congr 2
@@ -206,7 +204,7 @@ lemma sum_etaPoly_monicQuadratic
       intro h
       apply ht
       exact neg_eq_zero.mp (h.symm.trans hc0)
-    rw [if_neg hcnt]
+    rw [ite_eq_right hcnt]
     simp [etaPoly_monicQuadratic, hc0]
   · rw [show (∑ b : Fp p, etaPoly p t (monicQuadratic b c)) =
       ∑ b : Fp p, ZMod.stdAddChar (-(1 + t / c) * b) by
@@ -236,7 +234,7 @@ lemma sum_etaPoly_monicQuadratic
       have hsum :=
         AddChar.sum_eq_zero_of_ne_one
           (R := Fp p) (R' := ℂ) hnontriv
-      rw [if_neg hct]
+      rw [ite_eq_right hct]
       simpa [AddChar.mulShift_apply] using hsum
 
 end RML.ExpSum.Dickson
@@ -281,8 +279,7 @@ theorem A_two_eq_card
           intro c
           exact sum_etaPoly_monicQuadratic p ht
     _ = (p : ℂ) := by
-          simpa using
-            (Fintype.sum_ite_eq' (-t : Fp p) (fun _ : Fp p => (p : ℂ)))
+          simp
 
 end RML.ExpSum.Dickson
 
@@ -316,7 +313,7 @@ lemma monicFromCoeffs_coeff_lt
     (monicFromCoeffs p n a).coeff j = a ⟨j, hj⟩ := by
   unfold monicFromCoeffs
   rw [coeff_add, coeff_X_pow]
-  rw [if_neg (Nat.ne_of_lt hj)]
+  rw [ite_eq_right (Nat.ne_of_lt hj)]
   rw [zero_add, coeff_fintype_sum]
   simp_rw [coeff_C_mul_X_pow]
   let idx : Fin n := ⟨j, hj⟩
@@ -346,7 +343,7 @@ lemma monicFromCoeffs_nextCoeff
     (monicFromCoeffs p n a).nextCoeff = a (lastIndex n hn) := by
   have hd : (monicFromCoeffs p n a).natDegree = n :=
     natDegree_eq_of_degree_eq_some (monicFromCoeffs_degree p n a)
-  rw [Polynomial.nextCoeff, hd, if_neg hn.ne']
+  rw [Polynomial.nextCoeff, hd, ite_eq_right hn.ne']
   exact monicFromCoeffs_coeff_lt p n (n - 1)
     (Nat.sub_lt hn (by norm_num)) a
 
@@ -393,7 +390,7 @@ lemma shiftLastEquiv_at_zero
     have hv := congrArg Fin.val h
     simp [lastIndex] at hv
     omega
-  simp [shiftLastEquiv, hn, hne]
+  simp [shiftLastEquiv, hne]
 
 lemma shiftLastEquiv_at_one
     (p n : ℕ) [Fact p.Prime] (hn3 : 3 ≤ n) (u : Fp p)
@@ -408,7 +405,7 @@ lemma shiftLastEquiv_at_one
     have hv := congrArg Fin.val h
     simp [lastIndex] at hv
     omega
-  simp [shiftLastEquiv, hn, hne]
+  simp [shiftLastEquiv, hne]
 
 lemma etaPoly_shiftLast
     (p n : ℕ) [Fact p.Prime] (hn3 : 3 ≤ n)
@@ -454,7 +451,7 @@ lemma etaPoly_shiftLast
     simp [etaPoly, hzero, hzero']
   · have hzero' : (monicFromCoeffs p n sh).coeff 0 ≠ 0 := by
       rwa [hc0]
-    rw [etaPoly, dif_neg hzero', etaPoly, dif_neg hzero]
+    rw [etaPoly, dite_eq_right hzero', etaPoly, dite_eq_right hzero]
     rw [hnxt, hc1, hc0]
     have harg :
         (-( (monicFromCoeffs p n a).nextCoeff + u) -
@@ -500,7 +497,7 @@ theorem A_eq_zero_of_three_le
     have hz :
         (-1 : Fp p) = 0 :=
       ((ZMod.isPrimitive_stdAddChar p).zmod_char_eq_one_iff p (-1)).mp h
-    simpa using hz
+    simp at hz
   have hzero :
       (ZMod.stdAddChar (-1 : Fp p) - 1) * S = 0 := by
     calc

@@ -19,10 +19,6 @@ variable {A R F B E Z η ε ω δ μ θ Q₀ : ℝ} {g f s i j : ℕ}
 open DirichletCharacter FreeNumerator.Tree
 variable {ι κ : Type*} {α : ℕ → ℂ} {χ ψ : DC q}
 
-
-def twistI (β : ℕ → ℂ) (I : Finset ℕ) (χ : DC q) : ℂ :=
-  ∑ n ∈ I, β n * χ n
-
 def primitiveSq (β : ℕ → ℂ) (I : Finset ℕ) (q : ℕ) :=
   ∑ χ ∈ primitive q, ‖twistI β I χ‖^2
 
@@ -46,7 +42,8 @@ theorem bessel (hq : 0 < q) (N : ℝ) (β : ℕ → ℂ) :
         (primitive_transfer χ ((mem_primitive χ).mp hχ) t z).le
     _ = _ := by
       rw [energy_units,mul_comm,Additive.energy,← sum_val_units]
-      simp only [additiveSum,t,z,Additive.sum_signed,Int.toNat_natCast,Int.cast_natCast,Additive.Z]
+      simp only [additiveSum,t,z,Additive.sum_signed,Int.toNat_natCast,Int.cast_natCast,
+        Additive.Z,phase_agrees]
 
 theorem mls (hr : 0 ≤ R) (hn : 1 ≤ 2*N) (β : ℕ → ℂ) :
     ∑ d ∈ upto (2*R), (d:ℝ)/d.totient * primitiveSq β (box N) d ≤

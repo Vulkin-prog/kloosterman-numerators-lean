@@ -14,17 +14,7 @@ namespace HB
 variable {X L Q M N P D W Y K U H T x z α θ δ η ε Q₀ : ℝ} {β : ℕ → ℂ}
   {q k d v c m n a b ℓ i j r : ℕ} {I J : Finset ℕ}
 
-
-/-- Multiplication of arithmetic functions below is Dirichlet convolution. -/
-abbrev Fn := ArithmeticFunction ℝ
-abbrev ones : Fn := ArithmeticFunction.zeta
 abbrev lambda : Fn := ArithmeticFunction.vonMangoldt
-abbrev logWeight : Fn := ArithmeticFunction.log
-
-def muSmall (z : ℝ) : Fn := ⟨fun n => if (n:ℝ) ≤ z then ArithmeticFunction.moebius n else 0,
-  by simp⟩
-
-def truncation (x : ℝ) (k : ℕ) := (2*x)^((k:ℝ)⁻¹)
 
 theorem truncated_inverse (hn : (n:ℝ) ≤ z) :
     (1 - muSmall z * ones) n = 0 := by
@@ -67,11 +57,6 @@ theorem omitted (hk : 0 < k) (hx : 0 ≤ x) (hn : (n:ℝ) ≤ 2*x) :
   have he : (p.1:ℝ) ≤ truncation x k^k := by
     rwa [truncation,rpow_inv_natCast_pow (by positivity) hk.ne']
   rw [strict_power hz (fun _ h => truncated_inverse h) hk he,zero_mul]
-
-/-- Row j corresponds to j+1 truncated Möbius factors, j copies
-of the constant-one function, and one logarithm. -/
-def row (z : ℝ) (j : ℕ) := muSmall z^(j+1) * ones^j * logWeight
-def sign (k j : ℕ) := (-1:ℝ)^j * (k.choose (j+1):ℝ)
 
 theorem expand (z : ℝ) (k : ℕ) :
     (1-muSmall z * ones)^k * lambda =

@@ -116,7 +116,7 @@ theorem card_artinSchreierFiber
       if Algebra.trace (ZMod p) (GaloisField p n) b = 0 then p else 0 := by
   split_ifs with hb
   · exact card_artinSchreierFiber_of_trace_eq_zero p n hn b hb
-  · haveI : IsEmpty (ArtinSchreierFiber p n b) := ⟨by
+  · have : IsEmpty (ArtinSchreierFiber p n b) := ⟨by
       intro x
       have hmem : b ∈ (artinSchreierLinear p n).range := ⟨x, x.2⟩
       rw [artin_range_eq_trace_ker p n hn, LinearMap.mem_ker] at hmem
@@ -130,7 +130,7 @@ theorem sum_stdAddChar_mul (p : ℕ) [NeZero p] [Fact p.Prime]
   by_cases hA : A = 0
   · subst A
     simp [ZMod.card p]
-  · rw [if_neg hA]
+  · rw [ite_eq_right hA]
     simpa [mul_comm] using
       (AddChar.sum_eq_zero_of_ne_one (ZMod.isPrimitive_stdAddChar p hA))
 
@@ -149,8 +149,8 @@ theorem card_quadraticArtinCurve_eq_scalarSums
     (c : GaloisField p n) (hc : c ≠ 0) :
     (Nat.card (QuadraticArtinCurvePoints p c) : ℂ) =
       ∑ m : ZMod p, extensionKloostermanScalarSum p n c m := by
-  letI := Fintype.ofFinite (GaloisField p n)
-  letI : NeZero p := ⟨(show p.Prime from Fact.out).ne_zero⟩
+  let := Fintype.ofFinite (GaloisField p n)
+  let : NeZero p := ⟨(show p.Prime from Fact.out).ne_zero⟩
   have h2 : (2 : GaloisField p n) ≠ 0 := by
     intro htwo
     have hpdiv : p ∣ 2 :=
@@ -187,7 +187,7 @@ theorem card_quadraticArtinCurve_eq_hyperelliptic
       (hyperellipticAffinePointFinset
         (kloostermanCurvePolynomial p n c)).card := by
   classical
-  letI := Fintype.ofFinite (GaloisField p n)
+  let := Fintype.ofFinite (GaloisField p n)
   rw [Nat.card_eq_fintype_card]
   let s := hyperellipticAffinePointFinset
     (kloostermanCurvePolynomial p n c)

@@ -17,7 +17,6 @@ open DirichletCharacter FreeNumerator.Tree
 variable {ι κ : Type*} {α : ℕ → ℂ} {χ ψ : DC q}
 variable {z : Data} {b : Layer ι} {V : ℕ → Finset ℕ} {S : Finset ℕ}
 
-
 /-- Moving a real endpoint to the next half integer does not change
 which integer points belong to its closed prefix. -/
 def snap (h : ℕ → ℝ) (n : ℕ) := (⌊h n⌋:ℝ) + 1/2
@@ -64,16 +63,6 @@ theorem exact_mesh (hm : 0 ≤ M) (hj : Segment M J) (hi : 2*M ≤ (2:ℝ)^i)
     unfold snap at h1
     linarith [show (m:ℝ) ≤ ⌊h n⌋ by exact_mod_cast hf]
   rw [hu,sum_empty]
-
-structure Region where
-  I : ℕ → Finset ℕ
-  J : ℕ → Finset ℕ
-  h : ℕ → ℕ → ℝ
-
-structure Region.Ok (u : Region) (M N Q : ℝ) : Prop where
-  first : ∀ q ∈ box Q, Segment N (u.I q)
-  second : ∀ q ∈ box Q, Segment M (u.J q)
-  steady : ∀ q ∈ box Q, Steady (u.h q)
 
 def Region.base (u : Region) (M : ℝ) : Layer Unit :=
   ⟨{()},fun q _ => baseI M (u.I q) (snap (u.h q)),fun q _ => u.J q⟩

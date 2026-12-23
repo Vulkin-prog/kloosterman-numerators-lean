@@ -18,11 +18,6 @@ variable {i j u l e p t : ℕ} {ι κ : Type*} {F : Type*} [AddCommMonoid F]
 open FreeNumerator.Tree
 variable {h : ℕ → ℝ} {hs : ℕ → ℕ → ℝ} {g : ℕ → ℕ → ℂ}
 
-
-/-- The two quantities in the cumulative estimate, including the supremum over real scales. -/
-def cumulative (Q₀ : ℝ) (f : ℕ → ℝ) :=
-  (∑ q ∈ upto Q₀, f q) + sSup ((fun Q => measureQ Q f) '' Set.Icc 1 Q₀)
-
 theorem measureQ_l1 (hp : 0 ≤ Q) (f : ℕ → ℝ) :
     ∑ q ∈ box Q, f q ≤ 2*measureQ Q f := by
   apply le_of_sq_le_sq _ (by unfold measureQ; positivity)

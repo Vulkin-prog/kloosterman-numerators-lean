@@ -19,11 +19,8 @@ variable {u : Region} {z : Data} {α : ℕ → ℂ} {ξ₀ : ℕ → ℝ} {mode 
 open DirichletCharacter
 variable {t P₀ : ℝ} {χ : DC q} {ψ : DC f}
 
-
 variable {c₀ : ℕ → ℕ}
 
-def pure (β : ℕ → ℂ) (c : ℕ → ℕ) (ξ : ℕ → ℝ) : Data :=
-  ⟨fun q m => phase (m*ξ q),β,c⟩
 def halfPhase (β : ℕ → ℂ) (c : ℕ → ℕ) (ξ : ℕ → ℝ) : Data :=
   ⟨fun q m => (2:ℂ)⁻¹*phase (m*ξ q),β,c⟩
 
@@ -64,16 +61,6 @@ lemma half_cost (h0 : 1 ≤ Q₀) (β : ℕ → ℂ) (c : ℕ → ℕ) (ξ : ℕ
     cost (pure β c ξ) u Q₀ 1 ≤ 2 * cost (halfPhase β c ξ) u Q₀ 1 := by
   apply cumulative_times h0 (by norm_num)
   exact fun q => by rw [twice,norm_mul,Complex.norm_ofNat]
-
-/-- Every reduced class, frequency and admissible region can be chosen
-independently at each modulus. -/
-def PureBound (M N Q₀ : ℝ) (β : ℕ → ℂ) (B : ℝ) :=
-  ∀ (c : ℕ → ℕ) (ξ : ℕ → ℝ) (u : Region),
-    (∀ q ∈ upto (2*Q₀), (c q).Coprime q) →
-    (∀ q ∈ upto (2*Q₀), Segment N (u.I q)) →
-    (∀ q ∈ upto (2*Q₀), Segment M (u.J q)) →
-    (∀ q ∈ upto (2*Q₀), Steady (u.h q)) →
-    cost (pure β c ξ) u Q₀ 1 ≤ B
 
 lemma positive_margin (he : 0 < ε) (h : Distribution M N Q₀ ε) :
     1 ≤ (M*N)^(saving true (omega0 M N Q₀)-ε/8) := by

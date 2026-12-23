@@ -18,16 +18,6 @@ variable {u : Region} {z : Data} {α : ℕ → ℂ} {ξ₀ : ℕ → ℝ} {mode 
 open DirichletCharacter
 variable {t P₀ : ℝ} {χ : DC q} {ψ : DC f}
 
-
-def evaluated (M : ℝ) (q : ℕ) (I : Finset ℕ) (β α : ℕ → ℂ) :=
-  rectangle β I (whole M q) (fun m n => α m * delta q 1 (m*n))
-
-/-- The converse uses only class one, rational frequencies, and the
-leftmost complete periods inside the m interval. -/
-def Probes (M N Q₀ : ℝ) (β : ℕ → ℂ) (B : ℝ) :=
-  ∀ q ∈ upto Q₀, ∀ I : Finset ℕ, Segment N I →
-    ∀ k ∈ range q, ‖evaluated M q I β (ray q k)‖ ≤ B
-
 theorem PureBound.probes (h : PureBound M N Q₀ β B) (hm : 1 ≤ M) (hq : 1 ≤ Q₀) :
     Probes M N Q₀ β B := by
   intro q hq' I hi k _

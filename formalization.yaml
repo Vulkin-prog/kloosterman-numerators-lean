@@ -1,0 +1,155 @@
+version: v0.4
+project:
+  name: Kloosterman fractions with a free numerator and convolutions in arbitrary residue classes
+  description: >-
+    For M = N = √X, let one variable run over an interval and give the other
+    arbitrary complex weights of squared norm at most N, shared by all moduli.
+    The sum over q ≤ X^(35/69−ε) of the maximal absolute error in reduced
+    residue classes is O(X^(1−δ)) for every ε > 0 and
+    0 < δ < (69/94) min(ε,1/138). The class, the two subintervals and a
+    product cutoff may all depend on q. We prove a second moment estimate
+    for unequal lengths and arbitrary additive twists after removing a
+    local term. The main auxiliary estimate permits a different numerator
+    in the Kloosterman fractions at every modulus. We prove a matching
+    lower bound for its denominator term in the range where that term
+    dominates. Comparing additive denominators with character conductors
+    gives estimates for weights of small Fourier norm. At levels growing
+    at least as a positive power, interval Siegel–Walfisz estimates are
+    equivalent to arbitrary logarithmic savings for pure phases in the
+    specified distribution range. We apply the untwisted estimate to
+    selections of terms in Heath-Brown’s identity with a long free factor.
+  authors:
+    - name: Brice Pouly
+      github: Vulkin-prog
+      orcid: "0009-0008-8491-2467"
+  responsible_maintainers:
+    - name: Brice Pouly
+      github: Vulkin-prog
+      orcid: "0009-0008-8491-2467"
+  license: Apache-2.0
+classification:
+  arxiv: [math.NT]
+  msc2020: [11L05, 11L07, 11N35, 11N37]
+sources:
+  - title: Kloosterman fractions with a free numerator and convolutions in arbitrary residue classes
+    authors:
+      - name: Brice Pouly
+        github: Vulkin-prog
+        orcid: "0009-0008-8491-2467"
+    id: https://doi.org/10.5281/zenodo.25572690
+    type: paper
+    relationship: formalizes
+    location: >-
+      First edition. Theorems 1.1, 1.2, 2.1 and 12.1, Propositions 2.2 and 11.1,
+      Lemmas 5.1, 5.2 and 6.1 and Corollaries 12.2 and 13.1.
+    license: CC-BY-4.0
+    note: >-
+      The proofs give explicit saving exponents, simplify the counting of
+      exceptional lists and extend several parameter ranges. See README.md
+      for the precise scope and docs/changes.md for proofs of the differences.
+  - title: Bilinear forms with Kloosterman fractions
+    authors: [W. Duke, J. Friedlander, H. Iwaniec]
+    id: https://doi.org/10.1007/s002220050135
+    type: paper
+    relationship: background
+    location: Formulas (3.4)–(3.5) and (3.10)–(3.15).
+    note: Method of amplification underlying the block estimate.
+  - title: Sums of Kloosterman fractions and applications
+    authors: [A. Pascadi]
+    id: https://arxiv.org/abs/2611.34917v1
+    type: paper
+    relationship: background
+    location: Section 1.3 and Lemma 2.4.
+    note: Amplification and the form of the Weil–Estermann estimate used for completion.
+  - title: Analytic Number Theory
+    authors: [H. Iwaniec, E. Kowalski]
+    id: https://doi.org/10.1090/coll/053
+    type: book
+    relationship: independently-proves
+    location: Corollary 11.12.
+    note: >-
+      Classical complete sum bound. The proof uses the prime theorem from the
+      Weil Bounds Toolkit and a new prime power argument in this development.
+  - title: The large sieve
+    authors: [H. L. Montgomery, R. C. Vaughan]
+    id: https://doi.org/10.1112/S0025579300004708
+    type: paper
+    relationship: background
+    note: The sampling estimates here use a finite rational version with nonoptimal constants.
+  - title: Prime numbers in short intervals and a generalized Vaughan identity
+    authors: [D. R. Heath-Brown]
+    id: https://doi.org/10.4153/CJM-1982-095-9
+    type: paper
+    relationship: independently-proves
+    note: The convolution identity with the truncation used in Section 13 of the primary source.
+  - title: Kloosterman fractions with a moving numerator and balanced products in arithmetic progressions
+    authors: [Brice Pouly]
+    id: https://doi.org/10.5281/zenodo.25505581
+    type: paper
+    relationship: background
+    note: Earlier estimate with numerators constrained by a common line.
+related_formalizations:
+  - id: https://doi.org/10.5281/zenodo.25572690
+    relationship: adapts
+    note: >-
+      The preliminary Numerators.lean supplement by Brice Pouly in Lean 4.35.0
+      contains twelve finite checks. FreeNumerator/Seed.lean ports these to
+      Lean 4.37.1 and retains their CC BY 4.0 attribution.
+  - id: https://github.com/charliedorsey/weil-bounds-toolkit/tree/7adcd23667b063ae54cc0e8707c89ce259e8fd31
+    relationship: builds-on
+    note: >-
+      Charlie Dorsey of Raccoon Labs, Weil Bounds Toolkit, PALOMAR-2026-11-03-000018.
+      The port in rml includes the prime Kloosterman bound, multiplicativity
+      and completion tools. The upstream project records substantial generative
+      AI participation. This project takes responsibility for the adaptations.
+  - id: https://github.com/Vulkin-prog/paper-p1-lean/tree/67f875699ea5bb249823294259d81bddda0f16c8
+    relationship: builds-on
+    note: >-
+      Selected modules ported in PaperP1 for the elementary subpower bound
+      on the divisor function.
+  - id: https://github.com/Vulkin-prog/paper-c-lean/tree/b9fa9ba490f201b408a302a86f1594ee620b228b
+    relationship: builds-on
+    note: >-
+      Earlier source of the elementary bounds through the P1 project.
+      Original file and commit information is included in the ported modules.
+  - id: https://github.com/Vulkin-prog/prime-variance-lean/tree/ee507c1dca1c2d8ad825ade691d9069d1abea1ce
+    relationship: builds-on
+    note: >-
+      Pinned proof library for rational sampling, Dirichlet characters,
+      Gauss sums, phases and finite norms. The distribution results here
+      require no hypothesis about Dirichlet zeros.
+automation:
+  methods:
+    - method: agent
+      framework: Codex
+      models: [OpenAI GPT-6]
+      tool_setup: Lean 4.37.1 and Mathlib v4.37.1 at 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf.
+      prompting_notes: >-
+        Brice Pouly selected the article and requested the complete Lean proof,
+        a single public record, the toolchain version and a record of changes.
+        Codex designed and implemented the proofs, adapted existing developments,
+        checked the source correspondence and prepared the metadata and documentation.
+  notes: >-
+    The original paper discloses substantial assistance from OpenAI Codex
+    in its arguments, writing, computations and review. No independent human
+    rederivation of either set of proofs is claimed.
+review:
+  status: agent-reviewed
+  notes: >-
+    The same agent checked quantifiers, normalisations, domain restrictions,
+    endpoints, compiled statements, proof dependencies and axioms against the
+    original article and the public description.
+scope: >-
+  The 29 theorems under FreeNumerator.Paper cover all eleven numbered results
+  and additional statements about the local term, completion, sharpness and
+  the prime identity. The allowed axioms are propext, Classical.choice and
+  Quot.sound.
+known_gaps:
+  - >-
+    The distribution estimate for the prime identity applies to the selected
+    boxes with a long free variable. It gives no estimate on the complementary
+    boxes and makes no claim of an improved level for primes themselves.
+  - >-
+    The proof uses a different fourth moment argument for coincidences and
+    finite rational sampling. The general historical estimates surveyed for
+    comparison in Section 3 are outside the formalization.

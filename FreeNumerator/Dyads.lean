@@ -11,8 +11,6 @@ namespace FreeNumerator
 open Real
 variable {X L Y W D : ℝ} {a : ℕ}
 
-def levels (Y : ℝ) := range (⌊2*log Y⌋₊+2)
-def dyads (Y : ℝ) := (levels Y).image fun j => (2:ℝ)^j/2
 def cover (D Y : ℝ) := (dyads Y).filter fun W => D ≤ 2*W ∧ W < Y
 
 theorem level_card (hL : Scale X L) (hp : 0 ≤ Y) (hy : Y ≤ X) :

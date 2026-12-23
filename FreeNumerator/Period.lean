@@ -18,9 +18,6 @@ variable {u : Region} {z : Data} {α : ℕ → ℂ} {ξ₀ : ℕ → ℝ} {mode 
 open DirichletCharacter
 variable {t P₀ : ℝ} {χ : DC q} {ψ : DC f}
 
-
-def run (a q K : ℕ) := Ico a (a+K*q)
-
 theorem one_run [NeZero q] (a : ℕ) (g : ZMod q → ℂ) :
     ∑ i ∈ range q, g ((a+i:ℕ):ZMod q) = ∑ x, g x := by
   rw [← sum_val]
@@ -39,9 +36,6 @@ theorem many_runs [NeZero q] (a K : ℕ) (g : ZMod q → ℂ) :
 theorem period_sum [NeZero q] (a K : ℕ) (g : ZMod q → ℂ) :
     ∑ m ∈ run a q K, g m = K * ∑ x, g x := by
   rw [run,sum_Ico_eq_sum_range,Nat.add_sub_cancel_left,many_runs]
-
-def periods (M : ℝ) (q : ℕ) := ⌊M/(q:ℝ)⌋₊
-def whole (M : ℝ) (q : ℕ) := run (⌊M⌋₊+1) q (periods M q)
 
 theorem whole_ok (hm : 0 ≤ M) (hq : 0 < q) : Segment M (whole M q) := by
   have hh : (periods M q:ℝ)*q ≤ M :=

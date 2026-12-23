@@ -69,5 +69,5 @@ theorem fourth {S : Finset Tr} (hw : Window S U H R) (hb : 0 < b)
     push_cast; linarith [Nat.floor_le (show 0 ≤ 2*R by linarith)]
   have hh := additive (by linarith : 0 ≤ R) (by linarith : 1 ≤ 4*R) hb
     (fun i hi => hx i (ht hi)) hsep _ _ he (fourier2 S f)
-  simp_rw [← hw.square,norm_pow,← pow_mul] at hh
+  simp_rw [← phase_agrees,← hw.square,norm_pow,← pow_mul] at hh
   exact hs.trans ((mul_le_mul_of_nonneg_left hh hD).trans (by unfold moment; apply le_of_eq; ring))

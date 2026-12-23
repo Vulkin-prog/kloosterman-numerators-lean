@@ -10,8 +10,6 @@ namespace FreeNumerator
 
 variable {x y a b s t : ℕ} {Q X : ℝ}
 
-def upto (X : ℝ) := Ioc 0 ⌊X⌋₊
-
 lemma mem_upto (hx : 0 ≤ X) : x ∈ upto X ↔ 0 < x ∧ (x:ℝ) ≤ X := by
   rw [upto,mem_Ioc,Nat.le_floor_iff hx]
 

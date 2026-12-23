@@ -75,7 +75,7 @@ theorem LSeriesA_eq_quadratic
     · have hn3 : 3 ≤ n + 3 := by omega
       rw [show n + 1 + 1 + 1 = n + 3 by omega]
       rw [coeff_LSeriesA, A_eq_zero_of_three_le p (n + 3) hn3 t]
-      simp [quadraticL, coeff_X, coeff_X_pow]
+      simp [quadraticL, coeff_X_pow]
 
 theorem derivative_KSeries_mul_LSeriesA
     (p : ℕ) [Fact p.Prime] (t : Fp p) :

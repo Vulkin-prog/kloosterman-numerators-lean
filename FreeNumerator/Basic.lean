@@ -1,6 +1,6 @@
 module
 
-public import FreeNumerator.Seed
+public import FreeNumerator.Statements
 public import Mathlib.NumberTheory.ArithmeticFunction.Misc
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.Complex.Basic
@@ -19,9 +19,6 @@ namespace FreeNumerator
 
 variable {ι κ : Type*} {S : Finset ι} {T : Finset κ}
 variable {X Y L A B C : ℝ} {a b d n : ℕ}
-
-/-- Positive integers strictly above the left endpoint and up to the right endpoint. -/
-def box (X : ℝ) : Finset ℕ := Ioc ⌊X⌋₊ ⌊2 * X⌋₊
 
 theorem mem_box (hx : 0 ≤ X) : n ∈ box X ↔ X < n ∧ (n : ℝ) ≤ 2 * X := by
   rw [box, mem_Ioc, Nat.floor_lt hx, Nat.le_floor_iff (by positivity)]
@@ -64,4 +61,3 @@ theorem sum_pos_bound {f : ι → ℝ} (h : ∀ i ∈ S, f i ≤ X) :
 theorem sum_sq_bound {f : ι → ℝ} :
     (∑ i ∈ S, f i)^2 ≤ (S.card : ℝ) * ∑ i ∈ S, (f i)^2 := by
   simpa using sum_mul_sq_le_sq_mul_sq S (fun _ => (1 : ℝ)) f
-

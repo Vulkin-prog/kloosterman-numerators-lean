@@ -12,9 +12,6 @@ open Numerators Real
 variable {ι : Type*} (S : Finset ι) (F G : ι → ℤ)
 variable {X L : ℝ} {a d : ℕ} {x : ℤ}
 
-def cost (x : ℤ) (a : ℕ) :=
-  ∑ i ∈ S, √(ng a (F i * x + G i))
-
 lemma cost_bound (ha : 0 < a) :
     cost S F G x a ≤
     ∑ d ∈ a.divisors, √(d : ℝ) * (hits S F G x d).card := by

@@ -12,13 +12,6 @@ open ZMod Real PrimeVariance
 variable {X L Q M N P D W Y K U H T : ℝ} {β : ℕ → ℂ}
   {q k d v c m n a b : ℕ} {I J : Finset ℕ} {ξ : ℝ}
 
-
-def localIndices (M D ξ : ℝ) (q : ℕ) := (range q).filter fun k =>
-  (denom q k:ℝ) ≤ D ∧ circ (ξ-(k:ℝ)/q) ≤ √D/M
-
-def localCoeff (M D ξ : ℝ) (q c m n : ℕ) :=
-  (q:ℂ)⁻¹ * ∑ k ∈ localIndices M D ξ q, conj (ray q k m)*centered q c k n
-
 theorem mem_local (hq : 0 < q) :
     k ∈ localIndices M D ξ q ↔ k < q ∧ closeTo M D ξ (denom q k) (numer q k) := by
   rw [localIndices,mem_filter,mem_range,num_frac hq]

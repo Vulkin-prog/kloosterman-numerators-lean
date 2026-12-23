@@ -115,11 +115,11 @@ theorem Kext_eq_classGhost
     (p n : ℕ) [Fact p.Prime] [NeZero n] (t : Fp p) :
     Kext p n t = classGhost p n t := by
   classical
-  letI := Fintype.ofFinite (Ext p n)
-  letI : Finite (ConjRootClass (Fp p) (Ext p n)) := by
+  let := Fintype.ofFinite (Ext p n)
+  let : Finite (ConjRootClass (Fp p) (Ext p n)) := by
     unfold ConjRootClass
     infer_instance
-  letI := Fintype.ofFinite (ConjRootClass (Fp p) (Ext p n))
+  let := Fintype.ofFinite (ConjRootClass (Fp p) (Ext p n))
   unfold Kext classGhost
   rw [sum_eq_sum_conjRootClass
     (F := Fp p) (L := Ext p n) (M := ℂ)]
@@ -127,13 +127,13 @@ theorem Kext_eq_classGhost
   intro c
   by_cases hc : c = 0
   · subst c
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     apply Fintype.sum_eq_zero
     intro y
     have hy0 : (y : Ext p n) = 0 :=
       (ConjRootClass.mk_eq_zero_iff (K := Fp p) (y : Ext p n)).mp y.2
     simp [hy0]
-  · rw [if_neg hc]
+  · rw [ite_eq_right hc]
     calc
       (∑ y : c.carrier,
           if (y : Ext p n) = 0 then 0
@@ -152,7 +152,7 @@ theorem Kext_eq_classGhost
               ConjRootClass.mem_carrier.mp y.2
             rw [hy0, ConjRootClass.mk_zero] at hyc
             exact hc hyc.symm
-          rw [if_neg hyne]
+          rw [ite_eq_right hyne]
           rw [psiExt_carlitz_arg_eq_etaPoly_pow p n t hyne]
           rw [minpoly_eq_class_minpoly p n y]
           rw [relative_finrank_eq_total_div_classDegree p n y]

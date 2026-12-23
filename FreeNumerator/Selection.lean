@@ -11,20 +11,6 @@ namespace FreeNumerator
 open Numerators
 variable {ι : Type*} (S : Finset ι) (F G : ι → ℤ)
 
-def hits (x : ℤ) (d : ℕ) := S.filter fun i => (d : ℤ) ∣ F i * x + G i
-
-def others (E : Finset ι) :=
-  S.filter fun j => ∀ i ∈ E, det F G i j ≠ 0
-
-def bigRoot (T : Finset ι) (i : ι) : Prop :=
-  i ∈ T ∧ ∀ j ∈ T, (T.filter fun k => det F G j k = 0).card ≤
-    (T.filter fun k => det F G i k = 0).card
-
-/-- At each divisor of the current modulus select a largest root class, whenever present. -/
-def Selected (x : ℤ) (a : ℕ) (E : Finset ι) : Prop :=
-  E ⊆ S ∧ E.card ≤ a.divisors.card ∧ ∀ d ∈ a.divisors,
-  (hits S F G x d).Nonempty → ∃ k ∈ E, bigRoot F G (hits S F G x d) k
-
 theorem select (x : ℤ) (a : ℕ) : ∃ E, Selected S F G x a E := by
   let D := a.divisors.filter fun d => (hits S F G x d).Nonempty
   have hex : ∀ d : D, ∃ i, bigRoot F G (hits S F G x d) i := by

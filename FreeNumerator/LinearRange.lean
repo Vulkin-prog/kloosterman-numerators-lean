@@ -10,14 +10,6 @@ namespace FreeNumerator
 
 namespace Lin
 
-/-- Solve p - t*b = r*n with the sign retained. -/
-def sol (p t : ℕ) (r : ℤ) (b : ℕ) := (((p : ℤ) - (t:ℤ)*b)/r).toNat
-
-structure Fits (N : ℝ) (w p t : ℕ) (r : ℤ) (b : ℕ) : Prop where
-  eq : (p : ℤ) - (t : ℤ)*b = r * sol p t r b
-  range : sol p t r b ∈ box N
-  cop : (sol p t r b).Coprime w
-
 variable {N : ℝ} {w p t b c x y z n : ℕ} {r : ℤ}
 
 lemma unique (hr : r ≠ 0) (h : (p : ℤ) - (t:ℤ)*b = r*n) : sol p t r b = n := by

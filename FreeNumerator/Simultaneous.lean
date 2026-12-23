@@ -13,11 +13,6 @@ namespace HB
 variable {X L Q M N P D W Y K U H T x z α θ δ η ε Q₀ : ℝ} {β : ℕ → ℂ}
   {q k d v c m n a b ℓ i j r : ℕ} {I J : Finset ℕ}
 
-
-/-- Endpoint and reduced residue may vary with the modulus. -/
-def admissible (x : ℝ) (q : ℕ) (u : ℕ × ℝ) :=
-  u.1.Coprime q ∧ x ≤ u.2 ∧ u.2 ≤ 2*x
-
 abbrev Test := ℕ → ℕ → ℝ → ℂ
 
 def Uniform (x Q B : ℝ) (f : Test) :=
@@ -25,8 +20,6 @@ def Uniform (x Q B : ℝ) (f : Test) :=
     ∑ q ∈ upto Q, ‖f q (u q).1 (u q).2‖ ≤ B
 
 def test (x : ℝ) (a : ℕ → ℝ) : Test := fun q c y => discrepancy x y q c a
-def maximum (x : ℝ) (a : ℕ → ℝ) :=
-  envelope (admissible x) (fun q u => discrepancy x u.2 q u.1 a)
 
 variable {ι : Type*} {A B : ℝ} {f g : Test}
 
@@ -80,4 +73,3 @@ lemma supremum (S : Finset ℕ) (hx : 0 ≤ x) (a : ℕ → ℝ)
 
 lemma Uniform.maximum_le {a : ℕ → ℝ} (h : Uniform x Q B (test x a)) (hx : 0 ≤ x) :
     ∑ q ∈ upto Q, maximum x a q ≤ B := supremum _ hx a h
-

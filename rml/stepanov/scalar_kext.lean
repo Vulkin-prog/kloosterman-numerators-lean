@@ -36,7 +36,7 @@ theorem scalarTraceSum_eq_extensionKloostermanAB
         (algebraMap (ZMod p) (GaloisField p n) m)
         (algebraMap (ZMod p) (GaloisField p n) m * c) := by
   classical
-  letI := Fintype.ofFinite (GaloisField p n)
+  let := Fintype.ofFinite (GaloisField p n)
   unfold extensionKloostermanScalarSum extensionKloostermanAB
   apply Finset.sum_congr rfl
   intro u hu
@@ -54,14 +54,14 @@ theorem Kext_eq_extensionKloostermanAB_one
       extensionKloostermanAB p n
         1 (algebraMap (ZMod p) (GaloisField p n) t) := by
   classical
-  letI := Fintype.ofFinite (GaloisField p n)
+  let := Fintype.ofFinite (GaloisField p n)
   unfold Kext extensionKloostermanAB
   rw [Fintype.sum_eq_add_sum_subtype_ne
     (fun x : GaloisField p n =>
       if x = 0 then (0 : ℂ)
       else psiExt p n
         (x + algebraMap (ZMod p) (GaloisField p n) t * x⁻¹)) 0]
-  simp only [if_pos, zero_add]
+  simp only [ite_eq_left, zero_add]
   have hsub :
       (∑ x : {x : GaloisField p n // x ≠ 0},
         if x.1 = 0 then (0 : ℂ)
@@ -72,7 +72,7 @@ theorem Kext_eq_extensionKloostermanAB_one
           (x.1 + algebraMap (ZMod p) (GaloisField p n) t * x.1⁻¹) := by
     apply Finset.sum_congr rfl
     intro x hx
-    rw [if_neg x.property]
+    rw [ite_eq_right x.property]
   rw [hsub]
   refine Fintype.sum_equiv unitsEquivNeZero.symm
     (fun x : {x : GaloisField p n // x ≠ 0} =>
@@ -118,12 +118,12 @@ theorem extensionKloostermanAB_eq_AB0
     extensionKloostermanAB p n A B =
       extensionKloostermanAB0 p n A B := by
   classical
-  letI := Fintype.ofFinite (GaloisField p n)
+  let := Fintype.ofFinite (GaloisField p n)
   unfold extensionKloostermanAB extensionKloostermanAB0
   rw [Fintype.sum_eq_add_sum_subtype_ne
     (fun x : GaloisField p n =>
       if x = 0 then (0 : ℂ) else psiExt p n (A * x + B * x⁻¹)) 0]
-  simp only [if_pos, zero_add]
+  simp only [ite_eq_left, zero_add]
   have hsub :
       (∑ x : {x : GaloisField p n // x ≠ 0},
         if x.1 = 0 then (0 : ℂ)
@@ -132,7 +132,7 @@ theorem extensionKloostermanAB_eq_AB0
         psiExt p n (A * x.1 + B * x.1⁻¹) := by
     apply Finset.sum_congr rfl
     intro x hx
-    rw [if_neg x.property]
+    rw [ite_eq_right x.property]
   rw [hsub]
   exact Fintype.sum_equiv unitsEquivNeZero
     (fun u : (GaloisField p n)ˣ =>
@@ -148,7 +148,7 @@ theorem Kext_eq_AB0_one
       extensionKloostermanAB0 p n
         1 (algebraMap (ZMod p) (GaloisField p n) t) := by
   classical
-  letI := Fintype.ofFinite (GaloisField p n)
+  let := Fintype.ofFinite (GaloisField p n)
   unfold Kext extensionKloostermanAB0
   apply Finset.sum_congr rfl
   intro x hx
@@ -166,7 +166,7 @@ theorem extensionKloostermanAB0_scaling
       extensionKloostermanAB0 p n
         1 (algebraMap (ZMod p) (GaloisField p n) (m ^ 2 * c)) := by
   classical
-  letI := Fintype.ofFinite (GaloisField p n)
+  let := Fintype.ofFinite (GaloisField p n)
   let M0 : GaloisField p n :=
     algebraMap (ZMod p) (GaloisField p n) m
   have hM0 : M0 ≠ 0 := by
@@ -193,10 +193,10 @@ theorem extensionKloostermanAB0_scaling
   · subst x
     simp [M, M0]
   · have hMx : M0 * x ≠ 0 := mul_ne_zero hM0 hx
-    simp only [if_neg hx]
+    simp only [ite_eq_right hx]
     have hcoe : ((Units.mulLeft M) x : GaloisField p n) = M0 * x := by
       rfl
-    rw [if_neg (by simpa [hcoe] using hMx)]
+    rw [ite_eq_right (by simpa [hcoe] using hMx)]
     apply congrArg (psiExt p n)
     change
       M0 * x +

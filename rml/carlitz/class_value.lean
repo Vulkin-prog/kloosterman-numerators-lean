@@ -44,7 +44,6 @@ lemma trace_carlitz_arg
     rw [Algebra.smul_def]]
   rw [map_smul]
   rw [hxtrace, hinvtrace, hfin, hnext]
-  push_cast
   ring
 
 
@@ -68,7 +67,7 @@ theorem psiExt_carlitz_arg_eq_etaPoly_pow
           (x + algebraMap (Fp p) (Ext p n) t * x⁻¹)) by rfl]
   rw [trace_carlitz_arg t hx]
   unfold RML.ExpSum.Dickson.etaPoly
-  rw [dif_neg hc]
+  rw [dite_eq_right hc]
   simpa [nsmul_eq_mul] using
     (AddChar.map_nsmul_eq_pow
       ZMod.stdAddChar

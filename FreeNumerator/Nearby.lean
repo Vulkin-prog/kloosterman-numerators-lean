@@ -13,7 +13,6 @@ open ZMod Real PrimeVariance
 variable {X L Q M N P D W Y K U H T : ℝ} {β : ℕ → ℂ}
   {q k d v c m n a b : ℕ} {I J : Finset ℕ} {ξ : ℝ}
 
-
 theorem common_grid {x y : ℝ} (hx : 0 ≤ x ∧ x < 1) (hy : 0 ≤ y ∧ y < 1)
     (hd : 0 < d) {m n : ℕ} (hm : (d:ℝ)*x = m) (hn : (d:ℝ)*y = n)
     (ht : (d:ℝ)*(circ (ξ-x)+circ (ξ-y)) < 1) : x = y := by
@@ -48,10 +47,6 @@ theorem same_grid (ha : a < d) (hb : b < d)
     (by field_simp) (by field_simp) h
   field_simp at he
   exact_mod_cast he
-
-/-- At most one rational in the local window on the circle. -/
-def closeTo (M D ξ : ℝ) (d v : ℕ) : Prop :=
-  v ∈ units d ∧ (d:ℝ) ≤ D ∧ circ (ξ-(v:ℝ)/d) ≤ √D/M
 
 theorem close_unique {d' v' : ℕ} (hm : 0 < M) (hD : 0 < D) (hw : 2*D^2*√D < M)
     (h : closeTo M D ξ d v) (h' : closeTo M D ξ d' v') : d = d' ∧ v = v' := by

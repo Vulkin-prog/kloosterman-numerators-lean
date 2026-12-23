@@ -31,14 +31,14 @@ noncomputable def carlitzBeta
 theorem carlitzAlpha_add_beta
     (p : ℕ) [Fact p.Prime] {t : ZMod p} (ht : t ≠ 0) :
     carlitzAlpha p t + carlitzBeta p t = -Kext p 1 t := by
-  simp only [carlitzAlpha, carlitzBeta, dif_neg ht]
+  simp only [carlitzAlpha, carlitzBeta, dite_eq_right ht]
   exact (Classical.choose_spec (Classical.choose_spec
     (carlitz_spectral_roots_Kext p ht))).1
 
 theorem carlitzAlpha_mul_beta
     (p : ℕ) [Fact p.Prime] {t : ZMod p} (ht : t ≠ 0) :
     carlitzAlpha p t * carlitzBeta p t = (p : ℂ) := by
-  simp only [carlitzAlpha, carlitzBeta, dif_neg ht]
+  simp only [carlitzAlpha, carlitzBeta, dite_eq_right ht]
   exact (Classical.choose_spec (Classical.choose_spec
     (carlitz_spectral_roots_Kext p ht))).2.1
 
@@ -48,7 +48,7 @@ theorem Kext_eq_neg_root_power_sum
     Kext p (r + 1) t =
       -(carlitzAlpha p t ^ (r + 1) +
         carlitzBeta p t ^ (r + 1)) := by
-  simp only [carlitzAlpha, carlitzBeta, dif_neg ht]
+  simp only [carlitzAlpha, carlitzBeta, dite_eq_right ht]
   exact (Classical.choose_spec (Classical.choose_spec
     (carlitz_spectral_roots_Kext p ht))).2.2 r
 

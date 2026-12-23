@@ -45,7 +45,7 @@ theorem hyperellipticAffinePoints_card {F : Type*}
   have hsqrt (x : F) :
       ((Finset.univ.filter fun y : F => y ^ 2 = f.eval x).card : ℤ) =
         quadraticChar F (f.eval x) + 1 := by
-    simpa only [Set.toFinset_setOf] using
+    simpa only [Set.toFinset_ofPred] using
       quadraticChar_card_sqrts hF (f.eval x)
   simp_rw [hsqrt]
   simp [Finset.sum_add_distrib, add_comm]

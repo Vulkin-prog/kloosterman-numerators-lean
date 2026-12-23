@@ -12,11 +12,6 @@ namespace FreeNumerator
 
 open ZMod RML.ExpSum.Weil
 
-/-- An arbitrary subinterval of the integer dyad (N,2N], possibly empty. -/
-structure Segment (N : ℝ) (I : Finset ℕ) : Prop where
-  sub : I ⊆ box N
-  between : ∀ i ∈ I, ∀ j ∈ I, ∀ k, i ≤ k → k ≤ j → k ∈ I
-
 variable {N X L : ℝ} {I : Finset ℕ} {n : ℕ}
 
 theorem Segment.all (N : ℝ) : Segment N (box N) := by

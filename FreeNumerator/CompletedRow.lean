@@ -18,7 +18,7 @@ theorem completion (ha : 0 < a) (h : r.Valid S H) (hz : z ∈ quads S)
     ‖r.bsum B z‖ ≤ (r.u * V z).divisors.card * (coeff a (J r.k z) *
       (r.w * (1 + Real.log a) + 2 * B / (a:ℝ))) := by
   let : NeZero a := ⟨ha.ne'⟩
-  let T := domain B r.N r.w r.p r.d z
+  let T := List4.domain B r.N r.w r.p r.d z
   have hh := mem_all.mp hz
   have hv := V_cop.mpr (fun t ht' => h.va t (hh t ht') (ht t ht'))
   have hr : ∀ t ∈ parts z, t.r ≠ 0 := fun t h' => h.nonzero t (hh t h')

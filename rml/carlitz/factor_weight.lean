@@ -88,7 +88,7 @@ theorem A_eq_factorData_sum
       ∑ s : FactorData p n, factorWeight p t s := by
   classical
   let e := coeffFactorEquiv p n
-  letI : Fintype (FactorData p n) :=
+  let : Fintype (FactorData p n) :=
     Fintype.ofEquiv (Fin n → ZMod p) e
   unfold A
   refine Fintype.sum_equiv e _ _ ?_

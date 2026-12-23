@@ -13,7 +13,6 @@ open Real PrimeVariance
 
 variable {ι κ : Type*} {S : Finset ι} {T : Finset κ} {f g : ι → ℂ} {X B c : ℝ}
 
-def l2 (S : Finset ι) (f : ι → ℂ) := √(∑ i ∈ S, ‖f i‖^2)
 theorem l2_nn (S : Finset ι) (f : ι → ℂ) : 0 ≤ l2 S f := sqrt_nonneg _
 theorem l2_sq (S : Finset ι) (f : ι → ℂ) : l2 S f ^ 2 = ∑ i ∈ S, ‖f i‖^2 :=
   sq_sqrt (by positivity)
@@ -103,7 +102,6 @@ theorem l2_sum (S : Finset ι) (T : Finset κ) (f : κ → ι → ℂ) :
   rw [sum_comm]
   exact (norm_sum_le ..).trans <| sum_le_sum fun _ _ => l2_dot ..
 
-
 theorem l2_const (S : Finset ι) (f : ι → ℂ) (h : ∀ i ∈ S, ‖f i‖ ≤ B) :
     l2 S f ≤ √(S.card:ℝ) * |B| := by
   apply le_of_sq_le_sq _ (by positivity)
@@ -128,4 +126,3 @@ theorem l2_l1 (S : Finset ι) (f : ι → ℂ) : ∑ i ∈ S, ‖f i‖ ≤ √(
   apply le_of_sq_le_sq _ (mul_nonneg (sqrt_nonneg _) (l2_nn ..))
   rw [mul_pow,sq_sqrt (by positivity),l2_sq]
   exact sum_sq_bound
-

@@ -134,7 +134,7 @@ noncomputable def pointedToPrimePower
   have hdpos : 0 < q.natDegree := hqfac.1.natDegree_pos
   let r := k.1 + 1
   have hrcount : r ≤ s.1.count q := by
-    simpa [r, q] using Nat.succ_le_of_lt k.2
+    simp [r, q]
   have hrep : Multiset.replicate r q ≤ s.1 :=
     Multiset.le_count_iff_replicate_le.mp hrcount
   let um : Multiset (Polynomial (ZMod p)) :=
@@ -183,10 +183,6 @@ noncomputable def pointedToPrimePower
     ⟨um, hufac, hudeg⟩
   exact ⟨j, P, u⟩
 
-#synth Fintype (PrimePowerDecomp 3 2)
-#synth Fintype (PointedFactorData 3 2)
-
-
 theorem pointed_primePower_left
     (p n : ℕ) [Fact p.Prime]
     (z : PrimePowerDecomp p n) :
@@ -231,16 +227,15 @@ theorem pointed_primePower_left
   have hres' :
       (Multiset.replicate ((j.1 + 1) / P.1.natDegree) P.1 + u.1).erase P.1 -
           Multiset.replicate ((j.1 + 1) / P.1.natDegree - 1) P.1 = u.1 := by
-    simpa [hrepQ] using hres
+    simp [hrepQ]
   have hj : out.1 = j := by
     apply Fin.ext
     dsimp [out]
-    simpa [primePowerToPointed, pointedToPrimePower,
-      Nat.sub_add_cancel hqone, hmul] using hidx
+    simp [primePowerToPointed, pointedToPrimePower,
+      Nat.sub_add_cancel hqone, hmul]
   have hPval : out.2.1.1 = P.1 := by
     dsimp [out]
-    simp [primePowerToPointed, pointedToPrimePower,
-      Nat.sub_add_cancel hqone, hmul, hidx, hidx1]
+    simp [primePowerToPointed, pointedToPrimePower]
   have hUval : out.2.2.1 = u.1 := by
     dsimp [out]
     simpa [primePowerToPointed, pointedToPrimePower,
@@ -318,11 +313,11 @@ theorem primePower_pointed_left
   have hqval : out.2.1.1 = q.1 := by
     dsimp [out]
     simp [primePowerToPointed, pointedToPrimePower,
-      hsubadd, hdiv, hidx]
+      hsubadd, hdiv]
   have hkval : out.2.2.1 = k.1 := by
     dsimp [out]
     simp [primePowerToPointed, pointedToPrimePower,
-      hsubadd, hdiv, hidx]
+      hsubadd, hdiv]
   have hsvalFD : out.1.1 = s.1 := congrArg Subtype.val hs
   have hqPred :
       ∀ a : Polynomial (ZMod p),

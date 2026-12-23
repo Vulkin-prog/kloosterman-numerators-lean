@@ -17,7 +17,6 @@ variable {A R F B E Z η ε ω δ μ θ Q₀ : ℝ} {g f s i j : ℕ}
 open FreeNumerator.Conduct
 variable {u : Region} {z : Data} {α : ℕ → ℂ} {ξ₀ : ℕ → ℝ} {mode : Bool}
 
-
 open DirichletCharacter
 
 theorem principal (hq : 0 < q) (hc : c.Coprime q) (l : ℕ) :
@@ -42,22 +41,6 @@ theorem vanish (z : Data) (u : Region) (hf : 1 ≤ F) : Csum z u F 1 = 0 := by
     rw [← delta_one (z.c 1) l,← principal (by decide : 0 < 1) (Nat.coprime_one_right _)]
     simp only [chiDelta,ht,h1]
   simp [Csum,domain,he]
-
-/-- The assumptions are imposed at every modulus that occurs, including
-the part above Q₀ in the last quadratic mean. -/
-structure Valid (mode : Bool) (M N Q₀ A : ℝ) (z : Data) (u : Region) : Prop where
-  pos : 0 ≤ A
-  cop : ∀ q ∈ upto (2*Q₀), (z.c q).Coprime q
-  beta : l2 (box N) z.β ≤ √N
-  alpha : ∀ q ∈ upto (2*Q₀), l2 (box M) (z.α q) ≤ √M
-  first : ∀ q ∈ upto (2*Q₀), Segment N (u.I q)
-  second : ∀ q ∈ upto (2*Q₀), Segment M (u.J q)
-  steady : ∀ q ∈ upto (2*Q₀), Steady (u.h q)
-  rect : mode = false → ∀ q ∈ upto (2*Q₀), u.h q = fun _ => 2*M
-  fourier : ∀ q ∈ upto (2*Q₀), FourierNorm M A (z.α q)
-
-def cost (z : Data) (u : Region) (Q₀ F : ℝ) :=
-  cumulative Q₀ (fun q => ‖Csum z u F q‖)
 
 lemma subset_level (hq : 1 ≤ Q) (h : Q ≤ Q₀) : box Q ⊆ upto (2*Q₀) := by
   have hp := zero_lt_one.trans_le hq

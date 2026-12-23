@@ -63,7 +63,7 @@ theorem Kext_one_eq_kloostermanSumPrime
     (p : ℕ) [Fact p.Prime] (t : Fp p) :
     Kext p 1 t = RML.ExpSum.Weil.kloostermanSumPrime p t 1 := by
   classical
-  letI := Fintype.ofFinite (Ext p 1)
+  let := Fintype.ofFinite (Ext p 1)
   let e := degreeOneEquiv p
   unfold Kext RML.ExpSum.Weil.kloostermanSumPrime
   symm
@@ -80,7 +80,7 @@ theorem Kext_one_eq_kloostermanSumPrime
     simp [e, degreeOneEquiv]
   · have hex : e.toEquiv x ≠ 0 := by
       simpa using ((map_ne_zero e).2 hx)
-    simp only [if_neg hx, if_neg hex]
+    simp only [ite_eq_right hx, ite_eq_right hex]
     change ZMod.stdAddChar (1 * x + t * x⁻¹) =
       psiExt p 1
         (e x + algebraMap (Fp p) (Ext p 1) t * (e x)⁻¹)

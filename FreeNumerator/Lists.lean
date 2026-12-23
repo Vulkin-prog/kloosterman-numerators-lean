@@ -9,32 +9,12 @@ noncomputable section
 namespace FreeNumerator
 @[expose] public section
 
-/-- A summand retained in the fourth moment. -/
-structure Tr where
-  v : ℕ
-  r : ℤ
-  h : ℕ
-  deriving DecidableEq
-
-abbrev List4 := Quad Tr
-
 namespace List4
 variable {P D : ℤ} {s : Finset Tr} {w : List4}
 
 def V (w : List4) : ℕ := w.1.1.v * w.1.2.v * w.2.1.v * w.2.2.v
 
-def form (f : Tr → ℤ) (w : List4) : ℤ :=
-  f w.1.1 * w.1.2.v * w.2.1.v * w.2.2.v +
-  f w.1.2 * w.1.1.v * w.2.1.v * w.2.2.v -
-  f w.2.1 * w.1.1.v * w.1.2.v * w.2.2.v -
-  f w.2.2 * w.1.1.v * w.1.2.v * w.2.1.v
-
-def F := form Tr.r
-def G := form fun t => t.r * t.h
-
 def val (P D : ℤ) (t : Tr) := t.r * (P + D * t.h)
-
-def admiss (P D : ℤ) (t : Tr) : Prop := P + D * t.h ≠ 0
 
 def atPrime (P D : ℤ) (t : Tr) : Vec :=
   fun p => if t.v = p ∧ ¬(p : ℤ) ∣ D then (val P D t : ZMod p) else 0

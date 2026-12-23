@@ -18,15 +18,11 @@ variable {u : Region} {z : Data} {α : ℕ → ℂ} {ξ₀ : ℕ → ℝ} {mode 
 open DirichletCharacter
 variable {t P₀ : ℝ} {χ : DC q} {ψ : DC f}
 
-
 lemma SW.mono {H' : ℝ} (h : SW Y H t α) (hh : H' ≤ H) : SW Y H' t α :=
   fun _ hf he => h _ hf (he.trans hh)
 
 lemma mods_pos (hb : 0 < B) : 0 < moduli B ∧ 0 < 3*order B := by
   unfold moduli order; constructor <;> positivity
-
-def smallTwists (z : Data) (M N Q₀ H t : ℝ) :=
-  ∀ q ∈ upto (2*Q₀), SW N H t z.β ∨ SW M H t (z.α q)
 
 /-- Second assertion of Theorem 12.1. At a requested log saving B the
 hypothesis needs only one pair of log powers. Its constant T is uniform.

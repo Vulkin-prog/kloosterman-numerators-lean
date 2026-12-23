@@ -16,12 +16,6 @@ variable {A R F B E Z η ε ω δ μ θ Q₀ : ℝ} {g f s i j : ℕ}
 open DirichletCharacter FreeNumerator.Tree
 variable {ι κ : Type*} {α : ℕ → ℂ} {χ ψ : DC q}
 
-
-def zeta (c n : ℕ) (χ : DC q) := conj (χ c) * χ n
-def chiDelta (F : ℝ) (q c t : ℕ) : ℂ :=
-  (if (t:ZMod q) = c then 1 else 0) -
-    (q.totient:ℂ)⁻¹ * ∑ χ : DC q with (χ.conductor:ℝ) ≤ F, zeta c t χ
-
 theorem phi_ne [NeZero q] : (q.totient:ℂ) ≠ 0 :=
   by exact_mod_cast (Nat.totient_pos.mpr (NeZero.pos q)).ne'
 

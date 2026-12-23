@@ -10,10 +10,6 @@ namespace FreeNumerator
 
 open ZMod
 
-/-- A uniform modular phase. The zero-modulus convention keeps sums over natural
-indices nondependent. All applications of orthogonality assume a positive modulus. -/
-def ch (q : ℕ) (u : ZMod q) : ℂ := if h : q = 0 then 1 else @ZMod.stdAddChar q ⟨h⟩ u
-
 variable {q d n : ℕ}
 
 theorem ch_std [NeZero q] (u : ZMod q) : ch q u = stdAddChar u := by
@@ -58,9 +54,6 @@ theorem cop_change {b c : ℕ} (h : b ≡ c [MOD q]) : b.Coprime q ↔ c.Coprime
 
 theorem inv_change {b c : ℕ} (h : b ≡ c [MOD q]) : (b:ZMod q)⁻¹ = (c:ZMod q)⁻¹ :=
   congrArg Inv.inv ((natCast_eq_natCast_iff ..).mpr h)
-
-def recPhase (q : ℕ) (a : ZMod q) (n : ℕ) :=
-  if n.Coprime q then ch q (a*(n:ZMod q)⁻¹) else 0
 
 lemma recPhase_std [NeZero q] (a : ZMod q) (n : ℕ) :
     recPhase q a n = RML.ExpSum.Weil.reciprocalPhase q a (n : ZMod q) := by

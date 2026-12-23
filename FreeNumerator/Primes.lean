@@ -13,14 +13,6 @@ namespace HB
 variable {X L Q M N P D W Y K U H T x z α θ δ η ε Q₀ : ℝ} {β : ℕ → ℂ}
   {q k d v c m n a b ℓ i j r : ℕ} {I J : Finset ℕ}
 
-
-/-- The full assertion for a prescribed exponent and a prescribed family
-of lengths. Both the collection and the free position can vary with x. -/
-def Saving (k : ℕ) (α θ δ : ℝ) :=
-  ∃ C x₀ : ℝ, 1 ≤ C ∧ 1 ≤ x₀ ∧ ∀ x : ℝ, x₀ ≤ x → ∀ S : Selection,
-    Allowed x α k S →
-      ∑ q ∈ upto (x^θ), maximum x (sequence x k S) q ≤ C*x^(1-δ)
-
 lemma slack_exists (ha : α ≤ 1) (ht : 0 < θ) (hd : 0 < δ) (hg : δ < rate α θ) :
     ∃ γ η : ℝ, δ < γ ∧ γ ≤ 1 ∧ 0 < η ∧ θ+η ≤ 1 ∧ γ ≤ rate (α-η) (θ+η) := by
   have ht' : θ < 1 := by
@@ -66,4 +58,3 @@ theorem cor_13_1 (hk : 2 ≤ k) (ha : 37/76 < α) (ha' : α < 1) (ht : 0 < θ)
   have hh := rate_pos ha ht'
   exact ⟨fun _ hx _ hn => full_sequence (by omega) hx hn,rate α θ/2,by positivity,
     quantitative k (by linarith) ha'.le ht (by positivity) (by linarith)⟩
-

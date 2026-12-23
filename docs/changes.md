@@ -24,7 +24,7 @@ For an integer $i>0$ the count of positive $j\le X$ with every prime factor divi
 
 There is a shorter alternative to enumerating the partitions of four indices. To a triple $(v,r,h)$ attach a vector supported at $v$ with value $r(P+Dh)\bmod v$, setting this value to zero for $v\mid D$. Clearing the distinct prime denominators gives an equality of two pair sums. For each fixed prime there are $O(HL^3)$ triples supported on its axis, counting all zero vectors, and $O(L^3)$ triples at each nonzero value. Here $L$ bounds the divisor functions of the relevant integers.
 
-The sum of two vectors has zero, one or two nonzero coordinates. At zero its multiplicity is bounded by the square of the number of zero vectors plus the number of triples times the nonzero multiplicity bound. For one coordinate both summands are supported on its axis. For two, the coordinates determine both nonzero values up to order. The resulting [energy estimate](../FreeNumerator/Energy.lean) gives $O(L^{12} U^2 H^2)$ lists. No reduction of $P/D$ to lowest terms is necessary. The contrast between testing a root and counting it after fixing the second modulus remains essential.
+The sum of two vectors has zero, one or two nonzero coordinates. At zero its multiplicity is bounded by the square of the number of zero vectors plus the number of triples times the nonzero multiplicity bound. For one coordinate both summands are supported on its axis. For two, the coordinates determine both nonzero values up to order. The resulting [energy estimate](../FreeNumerator/Energy.lean) gives $O(L^{12} U^2 H^2)$ lists. No reduction of $P/D$ to lowest terms is necessary. The root must be selected before fixing the second modulus. Its contribution is counted afterwards.
 
 ## Completing a progression in §6
 
@@ -48,6 +48,8 @@ The [row estimate](../FreeNumerator/CompletedRow.lean) allows the shared phases 
 
 [Lemma 6.1](../FreeNumerator/Parseval.lean) is stated with a Lebesgue integral over $[0,1]$ and a finite set of shared frequencies. The intermediate [Parseval form](../FreeNumerator/Fourth.lean) can be used without integration. Both results permit a different admissible subset of the first dyad and real endpoints. They hold for primes $H<v\le 64U$, leaving room to use elementary bounds for the prime counting function in the amplification.
 
+To recover the paper's polynomial, set $x=s_0$, $y=t_0$, $g=(x,y)$, $e_1=x/g$, $e_2=y/g$ and $w=[x,y]$. In [the rows](../FreeNumerator/Inputs.lean), take $p=e_1au$, $d=e_2$, $k=\kappa_s$ and $c=-c_s/(xe_2)\bmod a$. Then the test $p-dvb=rn$ recovers the signed difference. The factor $G$ is the product of $\gamma_{s,h}$ and the two phases of moduli $x,y$ in (4.6). It depends on $n$ only through its residue modulo $w$. The shared index set is $\mathbb Z/y\mathbb Z$ and the window radius is $R_g$. The [change of variables](../FreeNumerator/Recode.lean) checks both directions on the support. The height $X$ in the Lean statement can be any sufficiently large fixed power of $2QN$, so a loss $X^\epsilon$ gives all the subpower losses used here.
+
 Only active triples enter the [root counts](../FreeNumerator/Active.lean). On this support the nonzero divisor target is automatically $r n$ with $n>0$. No extra nonvanishing hypothesis is needed. The [allocation](../FreeNumerator/Allocation.lean) makes the choice of roots before any tests on $b$. For the exceptional case the count saves a whole factor of $H$, so the coarse replacement of $\sqrt H$ by $H$ also suffices.
 
 ## Spacing and sampling
@@ -60,7 +62,7 @@ The [combination](../FreeNumerator/Joint.lean) with Lemma 6.1 and the [parameter
 
 ## Common prime powers
 
-The [split](../FreeNumerator/Common.lean) in (4.4) can be computed as $s_0=(s,t^s)$ and $t_0=(t,s^t)$. The proof uses the maximality of these divisors and the elementary inclusion of sets of prime divisors. No factorization algorithm is needed.
+The [split](../FreeNumerator/Common.lean) in (4.3) can be computed as $s_0=(s,t^s)$ and $t_0=(t,s^t)$. The proof uses the maximality of these divisors and the elementary inclusion of sets of prime divisors. No factorization algorithm is needed.
 
 [Reindexing](../FreeNumerator/Recode.lean) gives an explicit bijection between active triples $(v,n,h)$ before the change of variables and $(v,r,h)$ afterwards. Both directions use the actual coprimality tests. The proof of the [two phases](../FreeNumerator/Transfer.lean) divides by units only and never inverts $r$ at a common prime.
 
@@ -76,7 +78,7 @@ Here is why the extension costs no power. Choose one subpolynomial allowance $L$
 
 ## Unit numerators in §8
 
-The choice of amplifier in (8.1) can omit the logarithmic multiplier by the preceding extension of Proposition 2.2. The [calculation](../FreeNumerator/UnitRate.lean) uses $U=\max(W^{1/10}(W/Y)^{-3/5},W^{1/16}Y/W)$. On the nontrivial range it satisfies $1\le U\le\max(W,Y)$.
+The choice of amplifier after (8.2) can omit the logarithmic multiplier by the preceding extension of Proposition 2.2. The [calculation](../FreeNumerator/UnitRate.lean) uses $U=\max(W^{1/10}(W/Y)^{-3/5},W^{1/16}Y/W)$. On the nontrivial range it satisfies $1\le U\le\max(W,Y)$.
 
 For the other estimate the [reduction of frequencies](../FreeNumerator/Fractions.lean) keeps $0/1$. The [single-modulus inequality](../FreeNumerator/UnitFourier.lean) recovers exactly the factor $\tau(d)^3$ of the paper. Two factors come from squaring Weil–Estermann and one comes from Cauchy's inequality over the divisors. The [additive large sieve](../FreeNumerator/Farey.lean) has constant $56Y+16W^2$ in the squared estimate. After [combining both estimates](../FreeNumerator/UnitBoth.lean) the powers in (8.4) are unchanged.
 
