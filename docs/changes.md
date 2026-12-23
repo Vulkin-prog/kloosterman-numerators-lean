@@ -49,3 +49,11 @@ The [row estimate](../FreeNumerator/CompletedRow.lean) allows the shared phases 
 [Lemma 6.1](../FreeNumerator/Parseval.lean) is stated with a Lebesgue integral over $[0,1]$ and a finite set of shared frequencies. The intermediate [Parseval form](../FreeNumerator/Fourth.lean) can be used without integration. Both results permit a different admissible subset of the first dyad and real endpoints. They hold for primes $H<v\le 64U$, leaving room to use elementary bounds for the prime counting function in the amplification.
 
 Only active triples enter the [root counts](../FreeNumerator/Active.lean). On this support the nonzero divisor target is automatically $r n$ with $n>0$. No extra nonvanishing hypothesis is needed. The [allocation](../FreeNumerator/Allocation.lean) makes the choice of roots before any tests on $b$. For the exceptional case the count saves a whole factor of $H$, so the coarse replacement of $\sqrt H$ by $H$ also suffices.
+
+## Spacing and sampling
+
+The proof of [(4.7)](../FreeNumerator/Sites.lean) uses signed differences $j$ and the small representatives $m$ with $am=c_b j\bmod b$. For any two solutions $a,a'$ the unit $c_b$ gives $b\mid j(a-a')$. Counting a single class modulo $b/(b,j)$ and then summing $(b,j)$ over $b$ with $j$ fixed yields the stated estimate. The count includes $b=1$.
+
+For [(4.8)](../FreeNumerator/Sampling.lean) a greedy selection retains a separated set of samples in decreasing order of weight. Its weighted sum multiplied by the largest neighbourhood size dominates the original sum. Applying the finite rational large sieve to the square of the polynomial yields a factor $116 R_g$ on the retained set. The argument keeps repeated points and requires only rational samples, as in the application. This removes differentiation from the proof.
+
+The [combination](../FreeNumerator/Joint.lean) with Lemma 6.1 and the [parameter estimate](../FreeNumerator/Shared.lean) work with fourth powers. Both contributions at shared prime powers follow from $E t_0\sqrt{s_0}\le 7g s_0^2$ for $s_0\ge t_0$.
