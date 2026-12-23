@@ -97,3 +97,9 @@ One can dispense with the harmonic sum over all fractions of denominator at most
 Use the [integer offset](../FreeNumerator/Offsets.lean) $h=k+q\operatorname{round}(\xi-k/q)-\operatorname{round}(q\xi)$. This makes the distance identity exact even in a tie. The bound $|h|\le q\lVert\xi-k/q\rVert_{\mathbb T}+1/2$ gives the weight $1/H$ on each signed block. A common shift and a position in $[0,H)$ [encode all retained terms](../FreeNumerator/ToBlock.lean). [The exceptional positions](../FreeNumerator/Sparse.lean) inject into the divisors of $q$.
 
 [Parseval with fibers](../FreeNumerator/Spectrum.lean) gives $q+2N$ in place of $q+N$ by counting in $(0,2N]$. The [joint bound](../FreeNumerator/Rectangle.lean) is homogeneous in the common sequence. For each width the proof permits a separate choice between the trivial bound, Parseval and the block estimate. All four local choices, including the real twist, can vary independently across moduli.
+
+## The triangle and short rectangles
+
+The [triangle inequalities](../FreeNumerator/Triangle.lean) are proved by taking logarithms of positive monomials. They need no division by $\log Q$. This also checks the endpoint of the tail estimate where the logarithmic exponent is zero. [Theorem 1.2(i)](../FreeNumerator/Supremum.lean) takes the supremum inside the second moment. The proof uses independent choices and finite induction and needs no assumption that the supremum is attained.
+
+For the other ranges, write $R=X^\omega$. The [four inequalities](../FreeNumerator/Room.lean) for $R$ suffice for the [short rectangle estimate](../FreeNumerator/Shorter.lean), even without specifying how $R$ was chosen. The bound allows up to $2M/K$ integers rather than assuming that a real interval of length $M/K$ has at most $M/K$ integers. The condition $K\le R$ ensures $M/K\ge1$.
