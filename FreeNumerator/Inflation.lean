@@ -61,8 +61,9 @@ theorem inflate_prime (hp : p.Prime) (hj : 0 < j) [NeZero (p^(j+1))] [NeZero (p^
   exact hh _ (pow_succ' ..)
 
 theorem pp_unit (hp : p.Prime) [NeZero (p^(j+2))]
-    (a b : ℤ) (ha : ¬(p : ℤ) ∣ a) :
-    ‖K (p^(j+2)) a b‖ ≤ 8 * Real.sqrt (p^(j+2) : ℕ) := by
+    (a b : ℤ) (ha : ¬(p : ℤ) ∣ a) {C : ℝ} (hc : 0 ≤ C)
+    (hc' : (2 * (rootScale p:ℝ))^2 * rootScale p ≤ C^2) :
+    ‖K (p^(j+2)) a b‖ ≤ C * Real.sqrt (p^(j+2) : ℕ) := by
   let t := j/2+1
   let r := j%2
   have he : p^(j+2) = (p^t)^2 * p^r := by
@@ -70,4 +71,4 @@ theorem pp_unit (hp : p.Prime) [NeZero (p^(j+2))]
   have hr : p^r ∣ p^t := pow_dvd_pow _ (by unfold r t; omega)
   rw [Int.natCast_dvd] at ha
   exact reciprocal_prime_power hp (k := t) rfl he hr _ _
-    ((int_unit _ _).mpr ((hp.coprime_iff_not_dvd.mpr ha).symm.pow_right _))
+    ((int_unit _ _).mpr ((hp.coprime_iff_not_dvd.mpr ha).symm.pow_right _)) hc hc'

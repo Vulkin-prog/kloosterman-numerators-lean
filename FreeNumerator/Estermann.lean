@@ -39,7 +39,7 @@ theorem K_one (a b : ℤ) : ‖K 1 a b‖ ≤ bound 1 a b := by
   refine (crude _ _ _).trans ?_
   simp [bound,common]
 
-/-- Weil–Estermann estimate with a cubic divisor loss. All prime powers,
+/-- Weil–Estermann estimate with the single divisor factor. All prime powers,
 both zero coefficients and the modulus one are included. -/
 theorem estermann (q : ℕ) : ∀ [NeZero q], ∀ a b : ℤ, ‖K q a b‖ ≤ bound q a b := by
   induction q using Nat.recOnPrimeCoprime with
@@ -65,13 +65,13 @@ theorem common_le (hq : 0 < q) (a b : ℤ) : common q a b ≤ ng q a := by
   exact (Nat.gcd_dvd_right ..).trans (Nat.gcd_dvd_left ..)
 
 theorem with_gcd (q : ℕ) [NeZero q] (a b : ℤ) :
-    ‖K q a b‖ ≤ (q.divisors.card : ℝ)^3 * √(q:ℝ) * √(ng q a) := by
+    ‖K q a b‖ ≤ (q.divisors.card : ℝ) * √(q:ℝ) * √(ng q a) := by
   refine (estermann q a b).trans ?_
   unfold bound
   exact mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (Nat.cast_le.mpr
     (common_le (NeZero.pos _) a b))) (by positivity)
 
 theorem unit_estimate (q : ℕ) [NeZero q] (a b : ℤ) (ha : IsUnit (a : ZMod q)) :
-    ‖K q a b‖ ≤ (q.divisors.card : ℝ)^3 * √(q:ℝ) := by
+    ‖K q a b‖ ≤ (q.divisors.card : ℝ) * √(q:ℝ) := by
   have hg : ng q a = 1 := ((int_unit q a).mp ha).symm.gcd_eq_one
   simpa only [hg,Nat.cast_one,Real.sqrt_one,mul_one] using with_gcd q a b

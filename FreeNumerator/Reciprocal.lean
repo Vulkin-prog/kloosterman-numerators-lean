@@ -39,7 +39,7 @@ theorem scale_recip (a x y : ZMod q) (hx : IsUnit x) :
   · rw [ite_eq_left (hx.mul hy),ite_eq_left hy,inv_times hx hy,mul_assoc]
   simp [hy,show ¬ IsUnit (x*y) from fun h => hy (isUnit_of_mul_isUnit_right h)]
 
-def coeff (q : ℕ) (j : ℤ) := (q.divisors.card : ℝ)^3 * Real.sqrt q * Real.sqrt (ng q j)
+def coeff (q : ℕ) (j : ℤ) := (q.divisors.card : ℝ) * Real.sqrt q * Real.sqrt (ng q j)
 
 theorem coeff_nonneg (q : ℕ) (j : ℤ) : 0 ≤ coeff q j := by unfold coeff; positivity
 

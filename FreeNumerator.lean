@@ -6,6 +6,7 @@ public import FreeNumerator.Reciprocal
 public import FreeNumerator.Parseval
 public import FreeNumerator.Blocks
 public import FreeNumerator.Free
+public import FreeNumerator.FreeValue
 public import FreeNumerator.Balanced
 public import FreeNumerator.IntervalsLift
 public import FreeNumerator.Conductors

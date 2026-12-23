@@ -41,12 +41,13 @@ theorem vanish_off_roots (h : q = m^2*r) (hd : m ∣ q) (a b : ZMod q) (x : (ZMo
   have eh : q = (m*r)*m := by rw [h]; ring
   simpa only [map_sub,map_mul,map_pow,sub_eq_zero] using cancel_factor hd eh he
 
-theorem wave_bound_sq (h : q = m^2*r) (a b : ZMod q) (ha : IsUnit a) (x : (ZMod q)ˣ) :
-    ‖wave m a b x‖^2 * (r : ℝ) ≤ 2*(q:ℝ)^2 := by
+theorem wave_bound_sq (hp : p.Prime) (hm : m = p^k) (hd : r ∣ m) (h : q = m^2*r) (a b : ZMod q) (ha : IsUnit a) (x : (ZMod q)ˣ) :
+    ‖wave m a b x‖^2 * (r : ℝ) ≤ rootScale p*(q:ℝ)^2 := by
+  obtain ⟨j,_,hj⟩ := (Nat.dvd_prime_pow hp).mp (hd.trans hm.dvd)
   have hr : r ∣ q := h ▸ dvd_mul_left _ _
   let S := univ.filter (fun z : ZMod q => 2 * ((m:ZMod q)^2 * (a*(↑x⁻¹ : ZMod q))) * z = 0)
-  have hc : (S.card : ℝ) * r ≤ 2 * (q:ℝ) := by
-    refine count_twice S id Function.injective_id hr 0 ?_
+  have hc : (S.card : ℝ) * r ≤ rootScale p * (q:ℝ) := by
+    refine count_mul (rootScale_pos p) S id Function.injective_id hr 0 ?_
     intro z hz
     have hz' := (mem_filter.mp hz).2
     have hh : (((m^2 : ℕ) : ZMod q)) * (2*z) = 0 := by
@@ -55,9 +56,11 @@ theorem wave_bound_sq (h : q = m^2*r) (a b : ZMod q) (ha : IsUnit a) (x : (ZMod 
       exact (by ring : a * (↑x⁻¹ : ZMod q) * ((m:ZMod q)^2 * (2*z)) =
         2*((m:ZMod q)^2 * (a*(↑x⁻¹ : ZMod q))) * z).trans hz'
     have hc := cancel_factor hr h hh
-    change (2:ZMod r) * (z.val : ZMod r) = 0
-    rw [← map_natCast (castHom hr (ZMod r)),natCast_zmod_val]
-    simpa only [map_mul,map_ofNat] using hc
+    change (rootScale p:ZMod r) * (z.val : ZMod r) = 0
+    rw [← map_natCast (castHom hr (ZMod r)) z.val,natCast_zmod_val]
+    rw [← mul_zero (rootScale p:ZMod r)]
+    apply cancel_two hp hj
+    simpa only [map_mul,map_ofNat,mul_zero] using hc
   unfold wave
   refine le_trans (mul_le_mul_of_nonneg_right (quadratic_sq _ _) (Nat.cast_nonneg r)) ?_
   change ((S.card : ℝ)*q)*r ≤ _

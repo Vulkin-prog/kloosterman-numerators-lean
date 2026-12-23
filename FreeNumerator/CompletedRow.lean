@@ -51,7 +51,7 @@ lemma cost_comparison (hL : Scale X L) (hA : 0 < A) (ha : a ∈ box A)
   have h₃ := hA.trans h₁
   have h₄ := hL.one
   have hl := hL.pos
-  have hc := hL.divisors (h₂.trans hX)
+  have hc := (hL.divisors (h₂.trans hX)).trans (le_self_pow₀ hL.one (by decide : 3 ≠ 0))
   have hlog := (Real.log_le_log h₃ (h₂.trans hX)).trans hL.log
   have hs : √(a:ℝ) ≤ 2*√A := by
     apply le_of_sq_le_sq _ (by positivity)

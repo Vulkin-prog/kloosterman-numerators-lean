@@ -51,7 +51,7 @@ def reduced (β : ℕ → ℂ) (N : ℝ) (l : ℕ) :=
 
 theorem Ksum_reduced (q : ℕ) [NeZero q] (b : ℤ) (hb : IsUnit (b : ZMod q)) (β : ℕ → ℂ)
     (N : ℝ) :
-    ‖Ksum β q b (box N)‖ ≤ (q.divisors.card : ℝ)^3 / √(q:ℝ) *
+    ‖Ksum β q b (box N)‖ ≤ (q.divisors.card : ℝ) / √(q:ℝ) *
       ∑ l ∈ q.divisors, reduced β N l := by
   have hp := NeZero.pos q
   rw [Ksum_fourier,norm_mul,norm_inv,Complex.norm_natCast]
@@ -73,7 +73,7 @@ theorem reduced_square (β : ℕ → ℂ) (N : ℝ) (l : ℕ) :
 
 theorem Ksum_square (hL : Scale X L) (hw : 0 < W) (hx : 2*W ≤ X) (hq : q ∈ box W)
     (hb : b.Coprime q) (β : ℕ → ℂ) (N : ℝ) :
-    ‖Ksum β q b (box N)‖^2 ≤ L^7/W * ∑ l ∈ q.divisors, l * energy β N l := by
+    ‖Ksum β q b (box N)‖^2 ≤ L^3/W * ∑ l ∈ q.divisors, l * energy β N l := by
   have hp := pos_box hq
   let : NeZero q := ⟨hp.ne'⟩
   have ht := hL.divisors ((le_box hw.le hq).trans hx)
@@ -85,7 +85,7 @@ theorem Ksum_square (hL : Scale X L) (hw : 0 < W) (hx : 2*W ≤ X) (hq : q ∈ b
   refine (mul_le_mul_of_nonneg_left he (by positivity)).trans ?_
   rw [← mul_assoc]
   apply mul_le_mul_of_nonneg_right _ (sum_nonneg fun l _ => mul_nonneg (by positivity) (energy_nn ..))
-  rw [div_mul_eq_mul_div,← pow_mul,← pow_succ]
+  rw [div_mul_eq_mul_div,← pow_succ]
   have hl := hL.pos
   have := ((mem_box hw.le).mp hq).1.le
   gcongr

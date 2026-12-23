@@ -56,6 +56,5 @@ theorem unit_both (hL : Scale (X^80) L) (hx : 2 ≤ X)
       (mul_le_mul_of_nonneg_left (rate_large hq hn' h) (by positivity))
   · have hs := Additive.unit_sieve (hL.twice hx (by decide)) hq hn (by gcongr) (by gcongr) hc hi β
     exact hs.trans ((mul_le_mul_of_nonneg_right
-      (mul_le_mul (hL.pow (by decide : 6 ≤ 9)) (rate_small hq hn' h) (by positivity)
+      (mul_le_mul (hL.pow (by decide : 4 ≤ 9)) (rate_small hq hn' h) (by positivity)
         (by positivity)) hb).trans (by apply le_of_eq; ring))
-

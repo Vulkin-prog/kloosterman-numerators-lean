@@ -48,7 +48,7 @@ theorem block_bound (hL : Scale (X^80) L) (hx : 2 ≤ X)
 /-- Proposition 2.2, valid on the whole indicated range starting at U = H. -/
 theorem prop_2_2 {ε : ℝ} (he : 0 < ε) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {Q N U H : ℝ}, 1 ≤ Q → 1 ≤ N →
-      1 ≤ H → H ≤ U → H ≤ 4*Q*U/N → H ≤ √Q → U ≤ (2*Q*N)^4 →
+      1 ≤ H → H ≤ U → H ≤ 128*Q*U/N → H ≤ √Q → U ≤ (2*Q*N)^4 →
       ∀ (d : Block) (I : ℕ → ℕ → Finset ℕ) (lam β : ℕ → ℂ),
         d.Valid Q H → (∑ s ∈ box Q, ‖lam s‖^2 ≤ Q) → (∑ n ∈ box N, ‖β n‖^2 ≤ N) →
         (∀ s ∈ box Q, ∀ j ∈ freqs H, Segment N (I s j)) →
@@ -62,9 +62,8 @@ theorem prop_2_2 {ε : ℝ} (he : 0 < ε) :
   obtain ⟨L,hL,hb'⟩ := h (2*Q*N) hx
   rw [pow_mul] at hL
   have hhx : 2*Q*N ≤ (2*Q*N)^4 := le_self_pow₀ (by linarith) (by decide)
-  have hs' := block_bound hL (hx.trans hhx) hq hn hh hu (hr.trans (by gcongr; norm_num)) hs
+  have hs' := block_bound hL (hx.trans hhx) hq hn hh hu hr hs
     (le_trans (by nlinarith) hhx) (le_trans (by nlinarith) hhx) hux hd hw hb hi
   rw [div_le_iff₀ (by positivity),mul_right_comm _ (blockRate ..)]
   exact hs'.trans (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right hb' (by positivity)) (rate_nn hq' hn' hu' hh'))
-

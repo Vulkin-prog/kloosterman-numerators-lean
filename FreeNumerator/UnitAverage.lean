@@ -49,8 +49,9 @@ theorem average (h : q ∣ m^3) (a b : ZMod q) :
       simp only [he,wave,quadratic,mul_sum]
 
 theorem reciprocal_prime_power (hp : p.Prime) (hm : m = p^k) (hq : q = m^2*r) (hr : r ∣ m)
-    (a b : ZMod q) (ha : IsUnit a) :
-    ‖kloostermanUnitSum q a b‖ ≤ 8 * Real.sqrt q := by
+    (a b : ZMod q) (ha : IsUnit a) {C : ℝ} (hc : 0 ≤ C)
+    (hc' : (2 * (rootScale p:ℝ))^2 * rootScale p ≤ C^2) :
+    ‖kloostermanUnitSum q a b‖ ≤ C * Real.sqrt q := by
   have hq0 : 0 < q := NeZero.pos _
   have hr0 : 0 < r := Nat.pos_of_ne_zero fun he => hq0.ne' (by rw [hq,he,mul_zero])
   have hm0 : 0 < m := hm.symm ▸ pow_pos hp.pos _
@@ -68,19 +69,20 @@ theorem reciprocal_prime_power (hp : p.Prime) (hm : m = p^k) (hq : q = m^2*r) (h
       norm_eq_zero.mpr (not_not.mp (fun h => hu (mem_filter.mpr ⟨hi,h⟩)))).symm
   have hqR : 0 < (q:ℝ) := by positivity
   have eq : (m:ℝ)^2 * r = q := by exact_mod_cast hq.symm
-  have h2 : ((q:ℝ)*‖kloostermanUnitSum q a b‖)^2 * (m:ℝ)^2 * r ≤ 32 * (q:ℝ)^4 := by
+  have h2 : ((q:ℝ)*‖kloostermanUnitSum q a b‖)^2 * (m:ℝ)^2 * r ≤ C^2 * (q:ℝ)^4 := by
     have cs := (pow_le_pow_left₀ (by positivity) hs 2).trans sum_sq_bound
     calc
       _ ≤ ((T.card : ℝ) * (∑ x ∈ T, ‖wave m a b x‖^2)) * (m:ℝ)^2 * r := by gcongr
       _ = T.card * (m:ℝ)^2 * ∑ x ∈ T, ‖wave m a b x‖^2 * (r:ℝ) := by rw [← sum_mul]; ring
-      _ ≤ T.card * (m:ℝ)^2 * (T.card * (2*(q:ℝ)^2)) := by
+      _ ≤ T.card * (m:ℝ)^2 * (T.card * (rootScale p*(q:ℝ)^2)) := by
         apply mul_le_mul_of_nonneg_left _ (by positivity)
-        exact sum_pos_bound (fun x _ => wave_bound_sq hq a b ha x)
-      _ = ((T.card : ℝ)*m)^2 * (2*(q:ℝ)^2) := by ring
-      _ ≤ (4*(q:ℝ))^2 * (2*(q:ℝ)^2) := by gcongr
-      _ = _ := by ring
+        exact sum_pos_bound (fun x _ => wave_bound_sq hp hm hr hq a b ha x)
+      _ = ((T.card : ℝ)*m)^2 * (rootScale p*(q:ℝ)^2) := by ring
+      _ ≤ ((2 * rootScale p)*(q:ℝ))^2 * (rootScale p*(q:ℝ)^2) := by gcongr
+      _ = (2 * (rootScale p:ℝ))^2 * rootScale p * (q:ℝ)^4 := by ring
+      _ ≤ C^2 * (q:ℝ)^4 := by gcongr
   rw [mul_assoc _ ((m:ℝ)^2),eq,mul_pow] at h2
   apply le_of_sq_le_sq _ (by positivity)
   rw [mul_pow,Real.sq_sqrt hqR.le]
   apply le_of_mul_le_mul_left _ (pow_pos hqR 3)
-  nlinarith [show 0 ≤ (q:ℝ)^4 by positivity]
+  linarith

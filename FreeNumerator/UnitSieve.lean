@@ -30,7 +30,7 @@ theorem aggregate (hw : 0 < W) (f : ℕ → ℝ) (hf : ∀ l, 0 ≤ f l) :
 theorem full_sieve (hL : Scale X L) (hw : 0 < W) (hn : 1 ≤ 2*N) (hx : 2*W ≤ X)
     (hc : ∀ d ∈ box W, (c d).Coprime d) (β : ℕ → ℂ) :
     l2 (box W) (fun d => Ksum β d (c d) (box N)) ≤
-      L^4 * √(N+W^2) * l2 (box N) β := by
+      L^2 * √(N+W^2) * l2 (box N) β := by
   have hl := hL.pos; have hn' : 0 < N := by linarith
   have hβ := l2_nn (box N) β
   apply le_of_sq_le_sq _ (by positivity)
@@ -40,11 +40,11 @@ theorem full_sieve (hL : Scale X L) (hw : 0 < W) (hn : 1 ≤ 2*N) (hx : 2*W ≤ 
   refine (sum_le_sum (fun d hd => Ksum_square hL hw hx hd (hc d hd) β N)).trans ?_
   rw [← mul_sum]
   refine (mul_le_mul_of_nonneg_left he (by positivity)).trans ?_
-  rw [← mul_assoc (L^7/W),div_mul_eq_mul_div,show L^7*(2*W) / W = L^7*2 by field_simp]
+  rw [← mul_assoc (L^3/W),div_mul_eq_mul_div,show L^3*(2*W) / W = L^3*2 by field_simp]
   calc
-    _ ≤ L^7 * 2 * (56 * (N + W^2) * l2 (box N) β ^ 2) := by gcongr; nlinarith [sq_nonneg W]
-    _ = L^7 * 112 * (N+W^2) * l2 (box N) β ^ 2 := by ring
-    _ ≤ L^7 * L * (N+W^2) * l2 (box N) β ^ 2 := by
+    _ ≤ L^3 * 2 * (56 * (N + W^2) * l2 (box N) β ^ 2) := by gcongr; nlinarith [sq_nonneg W]
+    _ = L^3 * 112 * (N+W^2) * l2 (box N) β ^ 2 := by ring
+    _ ≤ L^3 * L * (N+W^2) * l2 (box N) β ^ 2 := by
       have := (by norm_num : (112:ℝ) ≤ 2^20).trans hL.large
       gcongr
     _ = _ := by ring
@@ -53,7 +53,7 @@ theorem full_sieve (hL : Scale X L) (hw : 0 < W) (hn : 1 ≤ 2*N) (hx : 2*W ≤ 
 theorem unit_sieve (hL : Scale X L) (hw : 0 < W) (hn : 1 ≤ 2*N) (hx : 2*W ≤ X)
     (hy : 2*N ≤ X) (hc : ∀ d ∈ box W, (c d).Coprime d)
     (hi : ∀ d ∈ box W, Segment N (I d)) (β : ℕ → ℂ) :
-    l2 (box W) (chosenK β c I) ≤ L^6 * √(N+W^2) * l2 (box N) β := by
+    l2 (box W) (chosenK β c I) ≤ L^4 * √(N+W^2) * l2 (box N) β := by
   have hn' : 0 < N := by linarith
   have hβ := l2_nn (box N) β; have hl := hL.pos
   apply l2_le (by positivity)
@@ -65,7 +65,7 @@ theorem unit_sieve (hL : Scale X L) (hw : 0 < W) (hn : 1 ≤ 2*N) (hx : 2*W ≤ 
     simp only [chosenK,Ksum,mul_sum,Int.cast_natCast,f]
   rw [he]
   refine le_trans (Cut.remove hL hn'.le hy
-    (by positivity : 0 ≤ l2 (box W) w * (L^4 * √(N+W^2) * l2 (box N) β))
+    (by positivity : 0 ≤ l2 (box W) w * (L^2 * √(N+W^2) * l2 (box N) β))
     hi f ?_) (by apply le_of_eq; ring)
   intro a b ha hb
   let β' (n : ℕ) := b n * β n

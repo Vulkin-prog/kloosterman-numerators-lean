@@ -31,12 +31,12 @@ The sum of two vectors has zero, one or two nonzero coordinates. At zero its mul
 The [complete sum bound](../FreeNumerator/Estermann.lean) proved here is
 
 $$
- |S(a,b;q)|\le \tau(q)^3\sqrt q\sqrt{(q,a,b)}.
+ |S(a,b;q)|\le \tau(q)\sqrt q\sqrt{(q,a,b)}.
 $$
 
-The paper cites a result with $\tau(q)$ instead of $\tau(q)^3$. Both losses are absorbed by the same arbitrary power, including in §8. The argument keeps $q=1$ and both zero coefficients. It imports the prime bound and CRT factorization from the Weil Bounds Toolkit and supplies the general prime-power step and common-factor reduction.
+This is the classical estimate in the paper. The first implementation used the coarser divisor loss $\tau(q)^3$. Cancelling 2 for odd primes in both counts gives the single divisor factor. The argument keeps $q=1$ and both zero coefficients. It imports the prime bound and CRT factorization from the Weil Bounds Toolkit and supplies the general prime-power step and common-factor reduction.
 
-For $q=p^k$ with $k\ge 2$, write $q=m^2 r$ with $m=p^{\lfloor k/2\rfloor}$ and $r\in\{1,p\}$. If the inverse coefficient is a unit, average the summand at $x(1+mz)$ over $z$ modulo $q$. Since $q\mid m^3$, the inverse multiplier is exactly $1-mz+(mz)^2$. Translation by $r$ in the quadratic sum leaves only $bx^2=a\bmod m$. Relative to one solution $y$, each solution satisfies $2x=\pm2y\bmod m$. This treatment includes $p=2$. A second translation and additive orthogonality bound the squared normalized quadratic sum by $2/r$. The resulting bound is $8\sqrt q$. Interchange coefficients by inversion if necessary. A common prime in both coefficients descends by uniform averaging over lifts of units. CRT handles the remaining coprime product.
+For $q=p^k$ with $k\ge 2$, write $q=m^2 r$ with $m=p^{\lfloor k/2\rfloor}$ and $r\in\{1,p\}$. If the inverse coefficient is a unit, average the summand at $x(1+mz)$ over $z$ modulo $q$. Since $q\mid m^3$, the inverse multiplier is exactly $1-mz+(mz)^2$. Translation by $r$ in the quadratic sum leaves only $bx^2=a\bmod m$. Relative to one solution $y$, each solution satisfies $2x=\pm2y\bmod m$. Put $c=1$ for odd primes and $c=2$ for the prime two. This gives at most $2c$ classes of roots. A second translation and additive orthogonality bound the squared normalized quadratic sum by $c/r$. Thus the complete sum has modulus at most $2c\sqrt{cq}$. This is at most $(k+1)\sqrt q$ for every odd prime, and also for $p=2$ with $k\ge 5$. For $q=4,8,16$ use the elementary bound $q$. Interchange coefficients by inversion if necessary. A common prime in both coefficients descends by uniform averaging over lifts of units. CRT handles the remaining coprime product.
 
 The [incomplete estimate](../FreeNumerator/Reciprocal.lean) pays $1+\log q+K/q$ on a progression of $K$ consecutive terms with invertible step. The $K/q$ term accounts for the mean. This gives the estimate needed in (6.2) with the divisor loss above.
 
@@ -78,7 +78,7 @@ Here is why the extension costs no power. Choose one subpolynomial allowance $L$
 
 The choice of amplifier in (8.1) can omit the logarithmic multiplier by the preceding extension of Proposition 2.2. The [calculation](../FreeNumerator/UnitRate.lean) uses $U=\max(W^{1/10}(W/Y)^{-3/5},W^{1/16}Y/W)$. On the nontrivial range it satisfies $1\le U\le\max(W,Y)$.
 
-For the other estimate the [reduction of frequencies](../FreeNumerator/Fractions.lean) keeps $0/1$. The [single-modulus inequality](../FreeNumerator/UnitFourier.lean) has $\tau(d)^7$ in place of $\tau(d)^3$ due to the complete sum bound. The [additive large sieve](../FreeNumerator/Farey.lean) has constant $56Y+16W^2$ in the squared estimate. After [combining both estimates](../FreeNumerator/UnitBoth.lean) the powers in (8.4) are unchanged.
+For the other estimate the [reduction of frequencies](../FreeNumerator/Fractions.lean) keeps $0/1$. The [single-modulus inequality](../FreeNumerator/UnitFourier.lean) recovers exactly the factor $\tau(d)^3$ of the paper. Two factors come from squaring Weil–Estermann and one comes from Cauchy's inequality over the divisors. The [additive large sieve](../FreeNumerator/Farey.lean) has constant $56Y+16W^2$ in the squared estimate. After [combining both estimates](../FreeNumerator/UnitBoth.lean) the powers in (8.4) are unchanged.
 
 ## Theorem 2.1, a shorter lift
 
@@ -155,7 +155,7 @@ $$
 \min\left(\frac{16+38\alpha-69\theta}{94},\ \frac{40(76\alpha-37)}{47\cdot78},\ \frac{16-31\theta}{110},\ \frac{20(1-\theta)}{819}\right)\right).
 $$
 
-  The proof switches at $\mu=\theta+\gamma$, with $\gamma$ just above the desired saving. For longer factors, direct counting suffices. For shorter ones, substitute this upper bound for $\mu$ in the second and fourth terms of the moving-boundary estimate, and the lower bound $\alpha$ in the other two. The strict slack absorbs the dyadic scale changes and elementary losses. In particular for $16/31<\alpha\le1$ one may go up to every $\theta<\alpha$, by the elementary argument alone. This is a result on selected terms, with no assertion about the remaining boxes or the distribution of primes as a whole.
+The proof switches at $\mu=\theta+\gamma$, with $\gamma$ just above the desired saving. For longer factors, direct counting suffices. For shorter ones, substitute this upper bound for $\mu$ in the second and fourth terms of the moving-boundary estimate, and the lower bound $\alpha$ in the other two. The strict slack absorbs the dyadic scale changes and elementary losses. In particular for $16/31<\alpha\le1$ one may go up to every $\theta<\alpha$, by the elementary argument alone. This is a result on selected terms, with no assertion about the remaining boxes or the distribution of primes as a whole.
 
 ## A lossless lower bound after Theorem 2.1
 
