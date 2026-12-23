@@ -5,7 +5,7 @@
 | Result | Subject | Status |
 | --- | --- | --- |
 | 1.1 | Balanced convolution in arbitrary classes | Open |
-| 1.2 | Twisted convolution, local correction and product cutoff | [(i) proved](../FreeNumerator/Supremum.lean) · `thm_1_2_i` and [short rectangles](../FreeNumerator/Shorter.lean) · `Room.shorter` |
+| 1.2 | Twisted convolution, local correction and product cutoff | [(i) proved](../FreeNumerator/Supremum.lean) · `thm_1_2_i` and [moving boundaries](../FreeNumerator/Moving.lean) · `Room.moving_max` |
 | 2.1 | Maximal free numerator estimate | [Proved](../FreeNumerator/Free.lean) · `thm_2_1` |
 | 2.2 | Blocks of frequencies | [Proved](../FreeNumerator/Blocks.lean) · `prop_2_2` |
 | 5.1 | Removing rational roots | [Proved](../FreeNumerator/RootRemoval.lean) · `lemma_5_1` |
