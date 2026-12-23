@@ -109,3 +109,11 @@ For the other ranges, write $R=X^\omega$. The [four inequalities](../FreeNumerat
 The [tree](../FreeNumerator/Mesh.lean) starts at $(Y,2Y]$ itself. At depth $i$ there are $2^i$ equal real subintervals, with integer points assigned by the same half-open convention. Once $2^i\ge Y$, every nonempty node contains one integer. [Each interval](../FreeNumerator/Nodes.lean) uses at most two maximal nodes per level. The [abstract disjoint estimate](../FreeNumerator/Separate.lean) costs at most $2(i+1)^2$ in the square for a tree ending at depth $i$. It applies to arbitrary rows and to any finite family of disjoint input intervals per row.
 
 The [prefix decomposition](../FreeNumerator/Bisection.lean) accounts separately for each complete left child and the remaining partial cells. At the final level, [a pointwise majorant](../FreeNumerator/Partial.lean) bounds the absolute corrected kernel by $\Re\Delta_q+4L/Q$ where $L$ bounds the divisor counts. This lets the same disjoint estimate handle the full cells at zero twist with input $|\beta|$. The [result](../FreeNumerator/Moving.lean) retains the exponent $40\omega/47$ for every monotone boundary, including either sign of monotonicity.
+
+## Explicit power savings in Theorems 1.1 and 1.2
+
+In the [cumulative range](../FreeNumerator/Margin.lean), each term defining $\omega$ is at least $3\varepsilon/16$. For the second term this uses $\mu_0\le16/31$. Thus every $0<\delta<15\varepsilon/94$ works in [Theorem 1.2(ii)](../FreeNumerator/Totals.lean), simultaneously for rectangles, product cutoffs and arbitrary monotone boundaries. In particular $\delta=\varepsilon/8$ works. No value at the upper endpoint is asserted.
+
+In [Theorem 1.1](../FreeNumerator/Balanced.lean) put $e=\min(\varepsilon,1/138)$. At $\mu_0=1/2$ and $\theta=35/69-e$ the minimum in (10.1) is $69e/80$. After the boundary loss any $0<\delta<69e/94$ works for both maxima. Larger $\varepsilon$ require only a subset of the moduli at $e=1/138$. These explicit values follow from the powers already in the paper.
+
+The [summation](../FreeNumerator/Cumulative.lean) treats $q=1$ separately and uses real dyadic scales including both endpoints of the allowed range. The complex coefficients require only the stated quadratic norm bound.
